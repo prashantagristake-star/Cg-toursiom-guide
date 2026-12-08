@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#163c32">
-<meta name="description" content="सफर साथी - भारत के सभी राज्यों, जिलों, प्राकृतिक स्थलों और रहस्यमयी जगहों की संपूर्ण पर्यटन गाइड।">
-<title>सफर साथी | चलो भारत घूमते हैं</title>
+<meta name="description" content="सफर साथी - छत्तीसगढ़ के 33 जिलों के पर्यटन स्थलों की जानकारी।">
+<title>सफर साथी | चलो छत्तीसगढ़ घूमते हैं</title>
 <!-- Leaflet CSS for Map -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -35,10 +35,10 @@ body {
   color: #20352b;
   line-height: 1.7;
 }
-button, input, select { font: inherit; }
+button, input { font: inherit; }
 button { cursor: pointer; }
 
-.india-fest-banner {
+.cg-fest-banner {
   display: none;
   background: linear-gradient(135deg, #102f28, #27634b);
   color: #fff;
@@ -55,12 +55,12 @@ button { cursor: pointer; }
   flex-wrap: wrap;
   border-bottom: 3px solid #d8e9ad;
 }
-.india-fest-banner span { color: #d8e9ad; font-size: 17px; }
+.cg-fest-banner span { color: #d8e9ad; font-size: 17px; }
 
 header {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 5;
   background: #163c32;
   color: white;
   padding: 12px 5%;
@@ -68,7 +68,6 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
 }
 .logo { font-size: 19px; font-weight: bold; }
 nav { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -78,15 +77,7 @@ nav button {
   border: 1px solid #739184;
   border-radius: 20px;
   padding: 6px 12px;
-  font-size: 14px;
 }
-nav button:hover, nav button.active-nav {
-  background: #d8e9ad;
-  color: #163c32;
-  border-color: #d8e9ad;
-  font-weight: bold;
-}
-
 .hero {
   min-height: 85vh;
   display: flex;
@@ -99,8 +90,8 @@ nav button:hover, nav button.active-nav {
     radial-gradient(ellipse at 75% 15%, #b5cb81 0, transparent 32%),
     linear-gradient(145deg, #102f28, #27634b 60%, #71915c);
 }
-.hero-content { max-width: 780px; }
-.tag { color: #e1edb8; letter-spacing: 2px; font-size: 13px; font-weight: bold; }
+.hero-content { max-width: 750px; }
+.tag { color: #e1edb8; letter-spacing: 2px; font-size: 13px; }
 h1 { font-size: clamp(36px, 8vw, 64px); line-height: 1.2; margin: 18px 0; }
 .vision-quote {
   margin-top: 18px;
@@ -118,84 +109,62 @@ h1 { font-size: clamp(36px, 8vw, 64px); line-height: 1.2; margin: 18px 0; }
 .btn {
   border: 0;
   border-radius: 30px;
-  padding: 14px 26px;
+  padding: 12px 22px;
   font-weight: bold;
   background: #d8e9ad;
   color: #183d30;
-  margin: 12px 7px 7px;
-  font-size: 16px;
-  transition: transform 0.2s;
+  margin: 7px;
 }
-.btn:hover { transform: scale(1.03); }
+.btn-outline { background: transparent; border: 1px solid white; color: white; }
 
 section { padding: 55px 5%; scroll-margin-top: 70px; }
 .section-title {
   text-align: center;
   font-size: clamp(25px, 5vw, 36px);
   margin: 0 0 10px;
-  color: #163c32;
 }
 .subtitle {
   text-align: center;
   color: #64776b;
   margin: 0 auto 28px;
-  max-width: 680px;
+  max-width: 650px;
 }
 .about { background: #fff; }
 
-/* 3 BIG CARDS LAYOUT */
-.three-cards-grid {
+/* ONLY 2 CARDS LAYOUT */
+.two-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-  max-width: 1050px;
+  gap: 20px;
+  max-width: 800px;
   margin: 30px auto;
 }
 .main-card {
   background: #f0f5e9;
-  border-radius: 18px;
-  padding: 32px 22px;
+  border-radius: 16px;
+  padding: 30px 20px;
   text-align: center;
   border: 2px solid #c9e2cf;
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 .main-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 24px rgba(22, 60, 50, 0.14);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
   border-color: #163c32;
 }
-.main-card.active-card {
-  border: 3px solid #163c32;
-  background: #e1eed3;
-  box-shadow: 0 8px 20px rgba(22, 60, 50, 0.15);
-}
-.main-card.mystery-card {
-  background: #fdf6ec;
-  border-color: #e6ccb2;
-}
-.main-card.mystery-card:hover {
-  border-color: #8c4a27;
-}
-.main-card.mystery-card.active-card {
-  border: 3px solid #7c3616;
-  background: #f8e5d0;
-}
-.main-card span { font-size: 50px; display: block; margin-bottom: 12px; }
+.main-card span { font-size: 48px; display: block; margin-bottom: 12px; }
 .main-card h3 { color: #163c32; margin: 10px 0; font-size: 22px; }
-.main-card.mystery-card h3 { color: #7c3616; }
 .main-card p { color: #555; font-size: 14px; margin: 0; }
 
 .callout {
-  max-width: 800px;
-  margin: 32px auto 0;
+  max-width: 750px;
+  margin: 28px auto 0;
   background: #eaf1df;
-  padding: 22px;
+  padding: 20px;
   border-radius: 15px;
   text-align: center;
 }
-
-/* STATES & DISTRICTS SECTION */
 .district-section { background: #edf2e7; }
 .search {
   display: block;
@@ -208,26 +177,13 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   background: white;
   outline-color: #397859;
 }
-.state-grid, .district-grid {
+.division-grid, .district-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
   gap: 14px;
 }
-.state-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 18px 14px;
-  text-align: center;
-  border: 1px solid #dce7d0;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-  transition: transform 0.2s, border-color 0.2s;
-}
-.state-card:hover {
-  transform: translateY(-3px);
-  border-color: #163c32;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-}
+.division-card { background: #f0f5e9; border-radius: 16px; padding: 20px; text-align: center; border: 1px solid #dce7d0; cursor: pointer; }
+.division-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px #0002; }
 
 .district-card {
   background: white;
@@ -240,21 +196,21 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   transition: transform .2s;
   cursor: pointer;
 }
-.district-card:hover { transform: translateY(-3px); border-color: #397859; }
+.district-card:hover { transform: translateY(-3px); }
 .district-card .emoji { font-size: 28px; }
-.district-card strong { display: block; font-size: 16px; margin-top: 6px; }
+.district-card strong { display: block; font-size: 16px; }
 .district-card small { color: #68786d; }
 
 .details {
-  max-width: 850px;
+  max-width: 800px;
   margin: 28px auto 0;
   background: white;
   border-radius: 18px;
-  padding: 24px;
+  padding: 22px;
   box-shadow: 0 5px 20px #173b2910;
 }
-.details h3 { font-size: 25px; margin: 0; color: #163c32; }
-.place { padding: 10px 0; border-bottom: 1px solid #e4eae1; }
+.details h3 { font-size: 25px; margin: 0; }
+.place { padding: 13px 0; border-bottom: 1px solid #e4eae1; }
 .place:last-child { border: 0; }
 .place-button {
   width: 100%;
@@ -263,16 +219,15 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   color: #20352b;
   border: 1px solid #dce7d0;
   border-radius: 10px;
-  padding: 13px 15px;
+  padding: 12px;
   font-weight: bold;
-  margin: 4px 0;
+  margin: 5px 0;
 }
-.place-button:hover { background: #e3ecd6; }
 .place-info {
   background: #fbfcf8;
   border-left: 4px solid #397859;
-  padding: 14px;
-  margin: 8px 0 12px;
+  padding: 12px;
+  margin: 8px 0 14px;
   border-radius: 6px;
 }
 .hidden { display: none !important; }
@@ -280,48 +235,13 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   border: 1px solid #b9c9b8;
   background: white;
   border-radius: 25px;
-  padding: 8px 16px;
+  padding: 8px 15px;
   margin-bottom: 16px;
-  font-weight: bold;
-  color: #163c32;
 }
-.back:hover { background: #f0f5e9; }
-
-/* MYSTERY PLACES SECTION */
-#mystery-section {
-  background: #faf3eb;
-  border-top: 2px solid #ecd9c6;
-  border-bottom: 2px solid #ecd9c6;
-}
-.mystery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  max-width: 1050px;
-  margin: 0 auto;
-}
-.mystery-item {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 22px;
-  border: 1px solid #e6ccb2;
-  box-shadow: 0 4px 12px rgba(124, 54, 22, 0.06);
-}
-.mystery-badge {
-  display: inline-block;
-  background: #7c3616;
-  color: #fff;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-}
-.mystery-item h3 { margin: 5px 0 10px; color: #5c240c; }
-.mystery-item p { font-size: 14px; color: #3d332e; margin: 6px 0; }
 
 /* MAP SECTION STYLES */
 #map-section {
-  max-width: 980px;
+  max-width: 900px;
   margin: 40px auto;
   padding: 25px;
   background: #ffffff;
@@ -329,60 +249,46 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   border: 1px solid #dce7d0;
   box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
-.map-filter-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-  background: #f0f5e9;
-  padding: 15px;
-  border-radius: 12px;
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin-bottom: 15px;
 }
-.map-filter-controls label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-  color: #163c32;
-  margin-bottom: 5px;
-}
-.map-filter-controls select {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #b9c9b8;
+.filter-chip {
   background: white;
-  color: #20352b;
+  border: 1px solid #163c32;
+  color: #163c32;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: 0.2s;
 }
-#indiaMap {
+.filter-chip.active, .filter-chip:hover {
+  background: #163c32;
+  color: white;
+}
+#cgMap {
   height: 480px;
   width: 100%;
   border-radius: 12px;
   border: 2px solid #163c32;
   margin-bottom: 15px;
-  z-index: 1;
 }
 .transport-info-box {
   background: #edf7ef;
-  border-left: 5px solid #163c32;
-  padding: 18px;
-  border-radius: 10px;
-  margin-top: 15px;
-}
-.transport-info-box h3 { margin: 0 0 8px; color: #163c32; }
-.info-pill {
-  display: inline-block;
-  background: #ffffff;
-  border: 1px solid #c9e2cf;
-  padding: 6px 12px;
+  border-left: 4px solid #163c32;
+  padding: 15px;
   border-radius: 8px;
-  margin: 5px 5px 0 0;
-  font-size: 14px;
-  color: #183d30;
+  margin-top: 15px;
 }
 
 /* COMMENT SECTION STYLES */
 #community-section {
-  max-width: 850px;
+  max-width: 800px;
   margin: 40px auto;
   padding: 25px;
   background: #ffffff;
@@ -420,6 +326,10 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
 #community-section button#sendComment:hover {
   background: #27634b;
 }
+#community-section button#sendComment:disabled {
+  background: #7a928b;
+  cursor: not-allowed;
+}
 .comment-item {
   background: #f4f8f5;
   padding: 14px;
@@ -427,7 +337,10 @@ section { padding: 55px 5%; scroll-margin-top: 70px; }
   border-radius: 10px;
   overflow-wrap: anywhere;
   border-left: 4px solid #163c32;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
 }
+.comment-item strong { color: #163c32; font-size: 15px; }
+.comment-item p { margin: 6px 0 0; color: #333; font-size: 14px; }
 
 footer {
   background: #163c32;
@@ -456,99 +369,105 @@ footer p { font-size: 14px; }
   margin-top: 15px;
   border-radius: 8px;
 }
+.visitor-counter p { margin: 0 0 5px; font-size: 14px; }
 </style>
 </head>
 
 <body>
-<div id="indiaFestBanner" class="india-fest-banner" role="status" aria-live="polite">
-  <span>🇮🇳 अतुल्य भारत (Incredible India)!</span>
-  <span id="indiaAnniversary"></span>
+<div id="cgFestBanner" class="cg-fest-banner" role="status" aria-live="polite">
+  <span>🌾 छत्तीसगढ़ महतारी की जय!</span>
+  <span id="cgAnniversary"></span>
 </div>
 
 <header>
-  <div class="logo">🇮🇳 सफर साथी — भारत</div>
+  <div class="logo">🌿 सफर साथी</div>
   <nav aria-label="मुख्य नेविगेशन">
-    <button type="button" onclick="scrollToTop()">Home</button>
-    <button type="button" onclick="openMainOption('states')">राज्य व जिले</button>
-    <button type="button" onclick="openMainOption('mystery')">रहस्यमयी स्थान</button>
-    <button type="button" onclick="openMainOption('map')">भारत का नक्शा</button>
+    <button type="button" onclick="go('home')">Home</button>
+    <button type="button" onclick="go('about')">हमारे बारे में</button>
+    <button type="button" onclick="go('districts')">संभाग व जिले</button>
+    <button type="button" onclick="go('map-section'); setTimeout(initMap, 200);">नक्शा</button>
     <button type="button" onclick="go('community-section')">कमेंट</button>
   </nav>
 </header>
 
 <main>
-<!-- HERO SECTION -->
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="tag">EXPLORE INCREDIBLE INDIA 🇮🇳</div>
-    <h1>चलो भारत<br>घूमते हैं! 🌿</h1>
+    <div class="tag">EXPLORE CHHATTISGARH</div>
+    <h1>चलो छत्तीसगढ़<br>घूमते हैं! 🌿</h1>
     
     <div class="vision-quote">
       <strong>🚀 Growth With Prashant Vision:</strong><br>
-      "कश्मीर से कन्याकुमारी और कच्छ से अरुणाचल तक—हमारा उद्देश्य पूरे भारत के प्राकृतिक स्थलों, विरासत और रहस्यमयी जगहों की जानकारी हर यात्री तक पहुँचाना है। आइए, मिलकर अपने अतुल्य भारत को जानें!"
+      "हमारा उद्देश्य स्थानीय कला, संस्कृति और पर्यटन स्थलों को वैश्विक पहचान दिलाना तथा युवाओं को डिजिटल माध्यम से जोड़कर छत्तीसगढ़ में नए अवसर पैदा करना है। आइए, मिलकर अपने सुंदर प्रदेश को जानें!"
     </div>
 
     <button class="btn" type="button" onclick="go('about')">🚪 चलो, सफर शुरू करें</button>
+    <button class="btn btn-outline" type="button" onclick="go('districts')">संभाग चुनें ↓</button>
   </div>
 </section>
 
-<!-- 3 BIG BUTTON CARDS AFTER "चलो, सफर शुरू करें" -->
 <section class="about" id="about">
-  <h2 class="section-title">अपनी यात्रा का विकल्प चुनें</h2>
-  <p class="subtitle">नीचे दिए गए किसी भी बड़े बटन पर टच करें — वही विकल्प नीचे खुलेगा:</p>
+  <h2 class="section-title">छत्तीसगढ़ को करीब से जानें</h2>
+  <p class="subtitle">आप अपनी सुविधा के अनुसार संभाग-जिले या लाइव नक्शा चुन सकते हैं।</p>
 
-  <div class="three-cards-grid">
-    <!-- 1. STATE FILTER BUTTON CARD -->
-    <div class="main-card" id="card-states" onclick="openMainOption('states')">
+  <!-- ONLY 2 CARDS AS REQUESTED -->
+  <div class="two-cards-grid">
+    <div class="main-card" onclick="go('districts')">
       <span>🏛️</span>
-      <h3>1. राज्य का नाम (फिल्टर)</h3>
-      <p>टच करने पर भारत के सभी राज्यों की सूची खुलेगी → जिले चुनें → प्राकृतिक स्थल देखें</p>
+      <h3>संभाग व जिले</h3>
+      <p>5 संभाग और 33 जिलों के प्रमुख पर्यटन स्थल देखें</p>
     </div>
-
-    <!-- 2. MYSTERY PLACES BUTTON CARD -->
-    <div class="main-card mystery-card" id="card-mystery" onclick="openMainOption('mystery')">
-      <span>🔮</span>
-      <h3>2. रहस्यमयी स्थान</h3>
-      <p>टच करने पर केवल भारत के अनसुलझे और रहस्यमयी पर्यटन स्थल दिखेंगे</p>
-    </div>
-
-    <!-- 3. INDIA MAP FILTER BUTTON CARD -->
-    <div class="main-card" id="card-map" onclick="openMainOption('map')">
+    <div class="main-card" onclick="go('map-section'); setTimeout(initMap, 200);">
       <span>🗺️</span>
-      <h3>3. भारत का नक्शा</h3>
-      <p>टच करने पर भारत का नक्शा खुलेगा जहाँ राज्य व जिला फिल्टर कर सकते हैं</p>
+      <h3>पर्यटन नक्शा व परिवहन</h3>
+      <p>लाइव मैप, कैटेगरी फिल्टर और परिवहन मार्ग</p>
     </div>
   </div>
 
-  <div class="callout" id="default-callout">
-    <h3>👆 ऊपर किसी एक बटन को टच करें</h3>
-    <p>आप जिस बटन को टच करेंगे, केवल उसी की जानकारी नीचे खुलेगी ताकि पेज साफ-सुथरा और आसान रहे।</p>
+  <div class="callout">
+    <h3>इस वेबसाइट का उद्देश्य 💚</h3>
+    <p>छत्तीसगढ़ के पर्यटन स्थलों की जानकारी लोगों तक पहुँचाना, स्थानीय संस्कृति को बढ़ावा देना और प्रकृति के प्रति जिम्मेदारी बढ़ाना।</p>
+    <button class="btn" type="button" onclick="go('districts')">🚪 अब अपना संभाग चुनें</button>
   </div>
 </section>
 
-<!-- 1. ALL INDIA STATES -> DISTRICTS -> NATURAL PLACES SECTION (INITIALLY HIDDEN) -->
-<section class="district-section hidden" id="states-section">
-  <div style="text-align: center; margin-bottom: 10px;">
-    <button class="back" type="button" onclick="closeAllOptions()">✕ बंद करें / मुख्य विकल्पों पर जाएँ</button>
-  </div>
-  <h2 class="section-title">🇮🇳 राज्य चुनें और प्राकृतिक स्थल देखें</h2>
-  <p class="subtitle" id="sectionSubtitle">पहले भारत का राज्य चुनें, फिर उस राज्य के जिले और प्राकृतिक स्थल दिखाई देंगे।</p>
+<!-- INTERACTIVE MAP SECTION WITH FILTER & TRANSPORT -->
+<section id="map-section">
+  <h2 class="section-title">🗺️ सफर साथी लाइव मैप</h2>
+  <p class="subtitle">कैटेगरी फिल्टर चुनें और नक्शे पर पर्यटन स्थल को टच करके परिवहन एनिमेशन देखें।</p>
 
-  <!-- VIEW 1: ALL STATES -->
-  <div id="stateView">
-    <input class="search" id="stateSearch" type="search" placeholder="🔎 भारत का कोई भी राज्य या केंद्र शासित प्रदेश खोजें..." aria-label="राज्य खोजें">
-    <div class="state-grid" id="stateGrid"></div>
+  <div class="filter-bar">
+    <button class="filter-chip active" type="button" onclick="filterMapMarkers('all')">🗺️ सभी देखें</button>
+    <button class="filter-chip" type="button" onclick="filterMapMarkers('natural')">🌿 प्राकृतिक स्थल</button>
+    <button class="filter-chip" type="button" onclick="filterMapMarkers('temple')">🛕 मंदिर / धरोहर</button>
+    <button class="filter-chip" type="button" onclick="filterMapMarkers('cultural')">🎭 सांस्कृतिक</button>
   </div>
 
-  <!-- VIEW 2: DISTRICTS OF SELECTED STATE -->
+  <div id="cgMap"></div>
+
+  <div id="mapInfoBox" class="transport-info-box hidden">
+    <h3 id="mapPlaceTitle" style="color: #163c32; margin-top:0;"></h3>
+    <p id="mapPlaceDesc"></p>
+    <div id="mapTransportDetails" style="font-weight: bold; color: #b73225; margin-top: 8px;"></div>
+  </div>
+</section>
+
+<section class="district-section" id="districts">
+  <h2 class="section-title">संभाग और जिले चुनें 🗺️</h2>
+  <p class="subtitle" id="sectionSubtitle">पहले अपना संभाग चुनें, फिर उस संभाग के जिले दिखाई देंगे।</p>
+
+  <div id="divisionView">
+    <h3 style="text-align: center; color: #163c32; margin-bottom: 20px;">👇 अपना संभाग चयन करें</h3>
+    <div class="division-grid" id="divisionGrid"></div>
+  </div>
+
   <div id="districtView" class="hidden">
-    <button class="back" type="button" onclick="showStates()">← सभी राज्यों की सूची पर वापस जाएँ</button>
-    <h3 id="selectedStateTitle" style="text-align: center; color: #163c32; margin-bottom: 15px;"></h3>
-    <input class="search" id="districtSearch" type="search" placeholder="🔎 इस राज्य में जिला खोजें..." aria-label="जिला खोजें">
+    <button class="back" type="button" onclick="showDivisions()">← सभी संभागों पर वापस जाएँ</button>
+    <h3 id="selectedDivisionTitle" style="text-align: center; color: #163c32; margin-bottom: 15px;"></h3>
+    <input class="search" id="search" type="search" placeholder="🔎 इस संभाग में जिला खोजें..." aria-label="जिला खोजें">
     <div class="district-grid" id="districtGrid"></div>
   </div>
 
-  <!-- VIEW 3: NATURAL & TOURIST PLACES OF SELECTED DISTRICT -->
   <div class="details hidden" id="details" aria-live="polite">
     <button class="back" type="button" onclick="showDistrictsBack()">← जिलों की सूची पर वापस जाएँ</button>
     <h3 id="districtTitle"></h3>
@@ -557,85 +476,52 @@ footer p { font-size: 14px; }
       <p id="districtIntro" style="margin: 0; font-weight: 500; color: #163c32; line-height: 1.6;"></p>
     </div>
 
-    <h4>🌿 प्रमुख प्राकृतिक एवं दर्शनीय स्थल (टच करके जानकारी देखें)</h4>
+    <h4>घूमने की जगहें (पर्यटन स्थल)</h4>
     <div id="places"></div>
+
+    <p style="font-size:13px; color:#68786d; margin-top:15px;">
+      यात्रा से पहले स्थान, पहुँच, खुलने का समय और प्रवेश नियमों की स्थानीय या आधिकारिक स्रोत से पुष्टि करें।
+    </p>
   </div>
 </section>
 
-<!-- 2. MYSTERY PLACES ONLY SECTION (INITIALLY HIDDEN) -->
-<section class="hidden" id="mystery-section">
-  <div style="text-align: center; margin-bottom: 10px;">
-    <button class="back" type="button" onclick="closeAllOptions()">✕ बंद करें / मुख्य विकल्पों पर जाएँ</button>
-  </div>
-  <h2 class="section-title" style="color: #7c3616;">🔮 भारत के रहस्यमयी स्थान</h2>
-  <p class="subtitle">यहाँ केवल भारत के सबसे चर्चित, अनसुलझे और रहस्यमयी पर्यटन स्थल दिखाए गए हैं।</p>
-
-  <div class="mystery-grid" id="mysteryGrid"></div>
-</section>
-
-<!-- 3. INTERACTIVE INDIA MAP WITH STATE -> DISTRICT FILTER (INITIALLY HIDDEN) -->
-<section class="hidden" id="map-section">
-  <div style="text-align: center; margin-bottom: 10px;">
-    <button class="back" type="button" onclick="closeAllOptions()">✕ बंद करें / मुख्य विकल्पों पर जाएँ</button>
-  </div>
-  <h2 class="section-title">🗺️ भारत का पर्यटन नक्शा</h2>
-  <p class="subtitle">पहले राज्य चुनें, फिर जिला चुनें। नक्शे पर किसी भी स्थान को टच करने पर उसका नाम, आसपास का शहर और परिवहन सुविधा दिखेगी।</p>
-
-  <div class="map-filter-controls">
-    <div>
-      <label for="mapStateSelect">1️⃣ राज्य चुनें:</label>
-      <select id="mapStateSelect" onchange="onMapStateChange()">
-        <option value="all">-- सभी राज्य (पूरा भारत) --</option>
-      </select>
-    </div>
-    <div>
-      <label for="mapDistrictSelect">2️⃣ जिला चुनें:</label>
-      <select id="mapDistrictSelect" onchange="onMapDistrictChange()">
-        <option value="all">-- सभी जिले --</option>
-      </select>
-    </div>
-    <div style="display: flex; align-items: flex-end;">
-      <button type="button" class="btn" style="width: 100%; margin: 0; padding: 10px;" onclick="resetMapFilters()">🔄 नक्शा रीसेट करें</button>
-    </div>
-  </div>
-
-  <div id="indiaMap"></div>
-
-  <!-- PLACE DETAILS ON TOUCH -->
-  <div id="mapInfoBox" class="transport-info-box hidden">
-    <h3 id="mapPlaceTitle"></h3>
-    <p id="mapPlaceDesc" style="margin: 6px 0 12px; color: #20352b;"></p>
-    <div>
-      <div class="info-pill">🏙️ <strong>आसपास का प्रमुख शहर:</strong> <span id="mapNearbyCity"></span></div>
-      <div class="info-pill">🚆🚌 <strong>परिवहन सुविधा:</strong> <span id="mapTransportDetails"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMMENT SECTION -->
+<!-- सफर साथी COMMENT SECTION -->
 <section id="community-section">
-  <h2>💬 अपना यात्रा अनुभव साझा करें</h2>
-  <p>भारत के किस राज्य या स्थल की यात्रा आपको सबसे ज्यादा पसंद आई? हमें बताइए।</p>
+  <h2>💬 अपना अनुभव साझा करें</h2>
+  <p>छत्तीसगढ़ घूमने का आपका अनुभव कैसा रहा? हमें बताइए।</p>
 
   <div class="comment-box">
-    <input id="commentName" type="text" placeholder="अपना नाम लिखें" maxlength="40">
-    <textarea id="commentText" placeholder="अपना कमेंट लिखें..." maxlength="500"></textarea>
+    <input
+      id="commentName"
+      type="text"
+      placeholder="अपना नाम लिखें"
+      maxlength="40"
+    >
+
+    <textarea
+      id="commentText"
+      placeholder="अपना कमेंट लिखें..."
+      maxlength="500"
+    ></textarea>
+
     <button id="sendComment" type="button">कमेंट पोस्ट करें</button>
   </div>
 
   <h3 style="margin-top: 25px;">Visitor Comments</h3>
   <div id="commentsList">कमेंट लोड हो रहे हैं...</div>
 </section>
+<!-- END COMMENT SECTION -->
+
 </main>
 
 <footer>
-  <strong>🇮🇳 सफर साथी — चलो भारत घूमते हैं</strong>
-  <p>अपने भारत को जानें, घूमें और उसकी प्रकृति व विरासत को सहेजें।</p>
+  <strong>🌿 सफर साथी</strong>
+  <p>अपने छत्तीसगढ़ को जानें, घूमें और उसकी प्रकृति को बचाएँ।</p>
   
   <div class="official-credit">
     <h3>🌿 हमारी प्रेरणा और जानकारी का स्रोत</h3>
-    <p>भारत की सांस्कृतिक और प्राकृतिक खूबसूरती को हर व्यक्ति तक पहुँचाने का एक डिजिटल प्रयास।</p>
-    <a href="https://www.incredibleindia.gov.in/" target="_blank" rel="noopener noreferrer">अतुल्य भारत (Incredible India) आधिकारिक वेबसाइट 🌐</a>
+    <p>छत्तीसगढ़ की खूबसूरती को लोगों तक पहुँचाने का यह प्रयास छत्तीसगढ़ पर्यटन विभाग की आधिकारिक वेबसाइट से प्रेरित है।</p>
+    <a href="https://tourism.cgstate.gov.in/themes/religious" target="_blank" rel="noopener noreferrer">आधिकारिक वेबसाइट देखें 🌐</a>
   </div>
 
   <div class="footer-links">
@@ -651,6 +537,11 @@ footer p { font-size: 14px; }
     <p>👀 इस वेबसाइट पर कुल विजिटर्स की संख्या:</p>
     <div id="sfcrrn4h56zwwq5g25j69t71z44nbdsz31y"></div>
     <script src="https://counter6.optistats.ovh/private/counter.js?c=rrn4h56zwwq5g25j69t71z44nbdsz31y&amp;down=async" async></script>
+    <noscript>
+      <a href="https://www.freecounterstat.com" title="Free visitor counter">
+        <img src="https://counter6.optistats.ovh/private/freecounterstat.php?c=rrn4h56zwwq5g25j69t71z44nbdsz31y" alt="Visitor counter" loading="lazy">
+      </a>
+    </noscript>
   </div>
 </footer>
 
@@ -661,815 +552,168 @@ footer p { font-size: 14px; }
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-// ==========================================
-// TAB / OPTION TOGGLE LOGIC (WITHOUT TOUCH NOTHING IS OPEN)
-// ==========================================
-function openMainOption(option) {
-  const statesSec = document.getElementById("states-section");
-  const mysterySec = document.getElementById("mystery-section");
-  const mapSec = document.getElementById("map-section");
-  const callout = document.getElementById("default-callout");
-
-  // Hide all 3 sections first
-  statesSec.classList.add("hidden");
-  mysterySec.classList.add("hidden");
-  mapSec.classList.add("hidden");
-  if (callout) callout.classList.add("hidden");
-
-  // Remove active class from all 3 cards
-  document.getElementById("card-states").classList.remove("active-card");
-  document.getElementById("card-mystery").classList.remove("active-card");
-  document.getElementById("card-map").classList.remove("active-card");
-
-  // Open only the touched option
-  if (option === "states") {
-    statesSec.classList.remove("hidden");
-    document.getElementById("card-states").classList.add("active-card");
-    showStates(); // Reset to state list view
-    statesSec.scrollIntoView({ behavior: "smooth" });
-  } else if (option === "mystery") {
-    mysterySec.classList.remove("hidden");
-    document.getElementById("card-mystery").classList.add("active-card");
-    mysterySec.scrollIntoView({ behavior: "smooth" });
-  } else if (option === "map") {
-    mapSec.classList.remove("hidden");
-    document.getElementById("card-map").classList.add("active-card");
-    mapSec.scrollIntoView({ behavior: "smooth" });
-    setTimeout(initMap, 200);
-  }
-}
-
-function closeAllOptions() {
-  document.getElementById("states-section").classList.add("hidden");
-  document.getElementById("mystery-section").classList.add("hidden");
-  document.getElementById("map-section").classList.add("hidden");
-  document.getElementById("default-callout").classList.remove("hidden");
-
-  document.getElementById("card-states").classList.remove("active-card");
-  document.getElementById("card-mystery").classList.remove("active-card");
-  document.getElementById("card-map").classList.remove("active-card");
-
-  document.getElementById("about").scrollIntoView({ behavior: "smooth" });
-}
-
-function scrollToTop() {
-  document.getElementById("home").scrollIntoView({ behavior: "smooth" });
-}
-
-// Independence Day / Republic Day Banner
-(function showIndiaBanner() {
+(function showFoundationDayBanner() {
   const today = new Date();
   const month = today.getMonth() + 1;
   const date = today.getDate();
-  if ((month === 8 && date === 15) || (month === 1 && date === 26)) {
-    const banner = document.getElementById("indiaFestBanner");
-    document.getElementById("indiaAnniversary").textContent = "समस्त देशवासियों को राष्ट्रीय पर्व की हार्दिक शुभकामनाएँ! जय हिंद! 🇮🇳";
+  if (month === 11 && date >= 1 && date <= 7) {
+    const banner = document.getElementById("cgFestBanner");
+    const years = today.getFullYear() - 2000;
+    document.getElementById("cgAnniversary").textContent = `छत्तीसगढ़ राज्य स्थापना के गौरवशाली ${years} वर्ष पूर्ण होने पर समस्त प्रदेशवासियों को हार्दिक बधाई एवं शुभकामनाएँ! 🌿`;
     banner.style.display = "flex";
   }
 })();
-  
-// ==========================================
-// 1. ALL INDIA STATES & UTS DATA (28 STATES + 8 UTs)
-// ==========================================
-const indiaStatesData = {
-  "छत्तीसगढ़": {
-    emoji: "🌿",
+
+const divisionData = {
+  "रायपुर संभाग": {
+    emoji: "🏛️",
     districts: [
-      {
-        name: "बस्तर",
-        emoji: "💧",
-        intro: "जगदलपुर मुख्यालय वाला बस्तर अपनी प्राकृतिक सुंदरता, घने जंगलों और विशाल जलप्रपातों के लिए विश्व प्रसिद्ध है।",
-        places: [
-          { name: "चित्रकोट जलप्रपात", city: "जगदलपुर (39 किमी)", transport: "जगदलपुर रेलवे स्टेशन व बस स्टैंड से नियमित टैक्सी और बस सुविधा उपलब्ध।", lat: 19.2083, lng: 81.7001 },
-          { name: "तीरथगढ़ जलप्रपात", city: "जगदलपुर (35 किमी)", transport: "कांगेर घाटी मार्ग से निजी वाहन, टैक्सी और पर्यटक बस द्वारा सुलभ।", lat: 18.9800, lng: 81.8200 },
-          { name: "कांगेर घाटी राष्ट्रीय उद्यान", city: "जगदलपुर (27 किमी)", transport: "सड़क मार्ग द्वारा जगदलपुर से आसानी से पहुँचा जा सकता है।", lat: 18.8800, lng: 81.9200 },
-          { name: "कुटुमसर गुफा", city: "जगदलपुर (38 किमी)", transport: "जगदलपुर से जिप्सी या टैक्सी सेवा द्वारा जंगल मार्ग से पहुँच।", lat: 18.8750, lng: 81.9150 }
-        ]
-      },
-      {
-        name: "सरगुजा",
-        emoji: "⛰️",
-        intro: "सरगुजा जिले का मैनपाट 'छत्तीसगढ़ का शिमला' कहलाता है, जो अपनी ठंडी जलवायु और पहाड़ियों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "मैनपाट (उल्टा पानी व टाइगर पॉइंट)", city: "अंबिकापुर (50 किमी)", transport: "अंबिकापुर रेलवे स्टेशन व बस स्टैंड से पहाड़ी बस और टैक्सी उपलब्ध।", lat: 22.8250, lng: 83.2500 },
-          { name: "रामगढ़ की पहाड़ियाँ", city: "अंबिकापुर (45 किमी)", transport: "अंबिकापुर-बिलासपुर मुख्य मार्ग से सड़क द्वारा सुगम पहुँच।", lat: 22.8900, lng: 82.9000 }
-        ]
-      },
-      {
-        name: "गरियाबंद",
-        emoji: "🌊",
-        intro: "घने जंगलों और पहाड़ियों से घिरा गरियाबंद प्राकृतिक झरनों और स्वयंभू शिवलिंग के लिए जाना जाता है।",
-        places: [
-          { name: "जतमई एवं घटारानी जलप्रपात", city: "रायपुर (85 किमी) / गरियाबंद (25 किमी)", transport: "रायपुर व गरियाबंद से सीधी बस एवं टैक्सी सेवा उपलब्ध।", lat: 20.8650, lng: 82.0650 }
-        ]
-      },
-      {
-        name: "कबीरधाम",
-        emoji: "🏞️",
-        intro: "मैकल पर्वत श्रृंखला की गोद में बसा कबीरधाम अपनी हरी-भरी घाटियों और ऐतिहासिक धरोहरों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "चिल्फी घाटी", city: "कवर्धा (38 किमी)", transport: "रायपुर-जबलपुर राष्ट्रीय राजमार्ग पर स्थित होने से बस व कार से सीधा संपर्क।", lat: 22.1700, lng: 81.0500 },
-          { name: "भोरमदेव अभयारण्य क्षेत्र", city: "कवर्धा (18 किमी)", transport: "कवर्धा शहर से ऑटो, टैक्सी व स्थानीय परिवहन उपलब्ध।", lat: 22.1000, lng: 81.1500 }
-        ]
-      }
+      { name: "रायपुर", emoji: "🏙️", intro: "गठन: 1861 (मूल जिला)। वर्तमान स्थिति: राज्य की राजधानी होने के नाते यहाँ पुरखौती मुक्तांगन, नंदनवन जंगल सफारी, विवेकानंद सरोवर और चंद्रखुरी स्थित माता कौशल्या मंदिर पर्यटकों के प्रमुख आकर्षण केंद्र हैं।", places: ["पुरखौती मुक्तांगन", "नंदनवन जंगल सफारी", "विवेकानंद सरोवर", "माता कौशल्या मंदिर (चंद्रखुरी)", "आरंग (भांडदेउ जैन मंदिर)"] },
+      { name: "धमतरी", emoji: "🌊", intro: "गठन: 1998 (मातृ जिला: रायपुर)। वर्तमान स्थिति: महानदी के उद्गम स्थल सिहावा पर्वत और गंगरेल बांध के कारण यह जल पर्यटन व पिकनिक का प्रमुख केंद्र बन चुका है।", places: ["गंगरेल बांध", "सिहावा क्षेत्र", "रुद्री जलाशय क्षेत्र", "अंगारमोती मंदिर"] },
+      { name: "महासमुंद", emoji: "🛕", intro: "गठन: 1998 (मातृ जिला: रायपुर)। वर्तमान स्थिति: ऐतिहासिक पुरातात्विक नगरी सिरपुर और खल्लारी माता मंदिर के कारण यहाँ ऐतिहासिक व सांस्कृतिक पर्यटन तेजी से बढ़ रहा है।", places: ["सिरपुर पुरातात्विक स्थल", "लक्ष्मण मंदिर, सिरपुर", "खल्लारी माता मंदिर", "भीमखोज"] },
+      { name: "बलौदाबाजार-भाटापारा", emoji: "🏞️", intro: "गठन: 2012 (मातृ जिला: रायपुर)। वर्तमान स्थिति: सतनाम पंथ के महान तीर्थ गिरौदपुरी धाम और बारनवापारा वन्यजीव अभयारण्य के रूप में यह धार्मिक व इको-टूरिज्म का बड़ा केंद्र है।", places: ["बारनवापारा वन्यजीव अभयारण्य", "गिरौदपुरी धाम", "दामाखेड़ा"] },
+      { name: "गरियाबंद", emoji: "💧", intro: "गठन: 2012 (मातृ जिला: रायपुर)। वर्तमान स्थिति: भूतेश्वरनाथ स्वयंभू शिवलिंग, जतमई-घटारानी जलप्रपात और राजिम मेले के कारण यह आध्यात्मिक व प्राकृतिक पर्यटकों की पहली पसंद है।", places: ["जतमई जलप्रपात", "घटारानी जलप्रपात", "भूतेश्वरनाथ मंदिर", "राजीव लोचन मंदिर (राजिम)"] }
     ]
   },
-  "उत्तराखंड": {
-    emoji: "🏔️",
+  "दुर्ग संभाग": {
+    emoji: "🏙️",
     districts: [
-      {
-        name: "नैनीताल",
-        emoji: "🏞️",
-intro: "झीलों की नगरी नैनीताल हिमालय की गोद में बसा भारत का प्रमुख पर्वतीय प्राकृतिक स्थल है।",
-        places: [
-          { name: "नैनी झील और स्नो व्यू पॉइंट", city: "हल्द्वानी / काठगोदाम (35 किमी)", transport: "काठगोदाम रेलवे स्टेशन से उत्तराखंड रोडवेज बस व शेयरिंग टैक्सी उपलब्ध।", lat: 29.3919, lng: 79.4542 },
-          { name: "जिम कॉर्बेट नेशनल पार्क (रामनगर)", city: "रामनगर (15 किमी)", transport: "रामनगर रेलवे स्टेशन व दिल्ली से सीधी वॉल्वो बस सुविधा।", lat: 29.5300, lng: 78.7747 }
-        ]
-      },
-  {
-    name: "चमोली",
-        emoji: "🌸",
-        intro: "फूलों की घाटी और बर्फीली चोटियों के लिए प्रसिद्ध चमोली प्रकृति प्रेमियों के लिए स्वर्ग है।",
-        places: [
-          { name: "फूलों की घाटी (Valley of Flowers)", city: "जोशीमठ (25 किमी)", transport: "ऋषिकेश से जोशीमठ तक बस/टैक्सी, आगे गोविंदघाट से पैदल ट्रेक।", lat: 30.7280, lng: 79.6053 },
-          { name: "औली बुग्याल (Auli)", city: "जोशीमठ (16 किमी)", transport: "जोशीमठ से रोपवे (केबल कार) और सड़क मार्ग उपलब्ध।", lat: 30.5358, lng: 79.5665 }
-        ]
-      }
+      { name: "दुर्ग", emoji: "🏙️", intro: "गठन: 1906 (मातृ जिला: रायपुर)। वर्तमान स्थिति: भिलाई स्टील प्लांट और मैत्री बाग के साथ-साथ प्राचीन देवबलोदा शिव मंदिर यहाँ औद्योगिक व धार्मिक पर्यटन का सुंदर मेल पेश करता है।", places: ["मैत्री बाग, भिलाई", "देवबलोदा का प्राचीन शिव मंदिर", "नगपुरा पार्श्वनाथ जैन मंदिर", "धमधा का किला (धमधा गढ़)"] },
+      { name: "राजनांदगांव", emoji: "🌿", intro: "गठन: 1973 (मातृ जिला: दुर्ग)। वर्तमान स्थिति: डोंगरगढ़ की माँ बमलेश्वरी देवी और प्रज्ञागिरि के कारण यह पूरे राज्य में आध्यात्मिक और धार्मिक पर्यटन का मुख्य केंद्र है।", places: ["मां बम्लेश्वरी मंदिर, डोंगरगढ़", "प्रज्ञागिरि, डोंगरगढ़", "माँ पाताल भैरवी मंदिर (बर्फानी धाम)"] },
+      { name: "कबीरधाम", emoji: "🌿", intro: "गठन: 1998 (मातृ जिला: राजनांदगांव/बिलासपुर)। वर्तमान स्थिति: 'छत्तीसगढ़ के खजुराहो' के रूप में प्रसिद्ध भोरमदेव मंदिर और चिल्फी घाटी की प्राकृतिक वादियाँ पर्यटकों को आकर्षित करती हैं।", places: ["भोरमदेव मंदिर", "मड़वा महल", "छेरकी महल", "चिल्फी घाटी"] },
+      { name: "बालोद", emoji: "🌾", intro: "गठन: 2012 (मातृ जिला: दुर्ग)। वर्तमान स्थिति: तांदुला जलाशय और सियादेवी जलप्रपात के विकास से यह क्षेत्र इको-टूरिज्म और वाटर स्पोर्ट्स के रूप में उभर रहा है।", places: ["सियादेवी मंदिर एवं जलप्रपात", "तांदुला जलाशय", "गंगा मैया मंदिर (झलमला)"] },
+      { name: "बेमेतरा", emoji: "🌿", intro: "गठन: 2012 (मातृ जिला: दुर्ग)। वर्तमान स्थिति: देवकर और देवरबीजा के प्राचीन मंदिरों के माध्यम से यह धार्मिक पर्यटन और स्थानीय इतिहास का महत्वपूर्ण केंद्र है।", places: ["देवकर का प्राचीन मंदिर क्षेत्र", "भद्रकाली मंदिर (साझा)", "सीता देवी मंदिर (देवरबीजा)"] },
+      { name: "मोहला-मानपुर-अंबागढ़ चौकी", emoji: "🌳", intro: "गठन: 2022 (मातृ जिला: राजनांदगांव)। वर्तमान स्थिति: शिवनाथ नदी तटीय प्राकृतिक क्षेत्रों और मोगरा जलाशय के साथ यह प्राकृतिक और शांत पर्यटन के लिए विकसित हो रहा है।", places: ["अंबागढ़ चौकी किला व पहाड़ी क्षेत्र", "शिवनाथ नदी तटीय प्राकृतिक क्षेत्र", "मोगरा जलाशय"] },
+      { name: "खैरागढ़-छुईखदान-गंडई", emoji: "🎨", intro: "गठन: 2022 (मातृ जिला: राजनांदगांव)। वर्तमान स्थिति: एशिया के प्रथम इंदिरा कला संगीत विश्वविद्यालय के कारण यह कला, संगीत और सांस्कृतिक शिक्षा का वैश्विक केंद्र है।", places: ["इंदिरा कला संगीत विश्वविद्यालय", "घटियारी का शिव मंदिर (गंडई)", "छुईखदान महल"] },
     ]
   },
-  "हिमाचल प्रदेश": {
-    emoji: "🌲",
+    "बिलासपुर संभाग": {
+    emoji: "🏛️",
     districts: [
-      {
-        name: "कुल्लू",
-        emoji: "🏔️",
-        intro: "देवताओं की घाटी कुल्लू और मनाली अपनी बर्फीली वादियों और देवदार के जंगलों के लिए प्रसिद्ध हैं।",
-        places: [
-          { name: "रोहतांग दर्रा व सोलंग वैली", city: "मनाली (14 से 51 किमी)", transport: "भुंतर एयरपोर्ट, चंडीगढ़ व दिल्ली से सीधी एचआरटीसी वॉल्वो बसें।", lat: 32.3160, lng: 77.1570 },
-          { name: "ग्रेट हिमालयन नेशनल पार्क", city: "कुल्लू (45 किमी)", transport: "कुल्लू शहर से स्थानीय बस व कैब सुविधा उपलब्ध।", lat: 31.7300, lng: 77.4500 }
-        ]
-      },
-      {
-        name: "शिमला",
-        emoji: "❄️",
-        intro: "पहाड़ों की रानी शिमला अपने शांत जंगलों, झरनों और ठंडी जलवायु के लिए जानी जाती है।",
-        places: [
-          { name: "कुफरी और नारकंडा", city: "शिमला (16 से 60 किमी)", transport: "कालका-शिमला टॉय ट्रेन, रेलवे स्टेशन व बस स्टैंड से नियमित बसें।", lat: 31.0979, lng: 77.2678 }
-        ]
-      }
+      { name: "बिलासपुर", emoji: "🏛️", intro: "गठन: 1861 (मूल जिला)। वर्तमान स्थिति: न्यायधानी बिलासपुर, रतनपुर महामाया शक्तिपीठ और तालागांव के रुद्र शिव के कारण धार्मिक व पुरातात्विक पर्यटन का प्रमुख गढ़ है।", places: ["रतनपुर महामाया मंदिर", "कानन पेंडारी प्राणी उद्यान", "देवरानी-जेठानी मंदिर और रुद्र शिव (तालागांव)", "पुरातात्विक नगरी मल्हार (मां डिडनेश्वरी मंदिर)"] },
+      { name: "रायगढ़", emoji: "🏛️", intro: "गठन: 1948 (देशी रियासत)। वर्तमान स्थिति: सिंघनपुर के पाषाणकालीन शैलचित्रों और सांस्कृतिक आयोजनों के कारण यह इतिहास प्रेमियों के लिए विशेष महत्व रखता है।", places: ["राम झरना", "सिंघनपुर शैलचित्र क्षेत्र", "कमला नेहरू पार्क", "मदनपुरगढ़"] },
+      { name: "जांजगीर-चांपा", emoji: "🛕", intro: "गठन: 1998 (मातृ जिला: बिलासपुर)। वर्तमान स्थिति: शिवरीनारायण संगम और ऐतिहासिक मंदिरों की नगरी के रूप में यह धार्मिक पर्यटन का बहुत बड़ा केंद्र है।", places: ["विष्णु मंदिर, जांजगीर", "शिवरीनारायण मंदिर", "लक्ष्मणेश्वर मंदिर, खरौद"] },
+      { name: "कोरबा", emoji: "💧", intro: "गठन: 1998 (मातृ जिला: बिलासपुर)। वर्तमान स्थिति: 'सतरेंगा' बैकवॉटर और हसदेव बांगो बांध के विकास से यह छत्तीसगढ़ में वाटर टूरिज्म का सबसे बड़ा हॉटस्पॉट बन गया है।", places: ["सतरेंगा", "बुका जलाशय क्षेत्र", "केंदई जलप्रपात", "हसदेव बांगो बांध", "पाली का प्राचीन शिव मंदिर"] },
+      { name: "मुंगेली", emoji: "🐅", intro: "गठन: 2012 (मातृ जिला: बिलासपुर)। वर्तमान स्थिति: अचानकमार टाइगर रिजर्व और मदकू द्वीप के चलते यह वन्यजीव प्रेमियों और शोधकर्ताओं के लिए आकर्षण का केंद्र है।", places: ["अचानकमार टाइगर रिजर्व क्षेत्र", "मदकू द्वीप", "सेतगंगा"] },
+      { name: "गौरेला-पेंड्रा-मरवाही", emoji: "🌲", intro: "गठन: 2020 (मातृ जिला: बिलासपुर)। वर्तमान स्थिति: अरपा नदी के उद्गम सोनमुड़ा और पहाड़ी ठंडी आबोहवा के कारण यह हिल स्टेशन के रूप में तेजी से विकसित हो रहा है।", places: ["अरपा नदी का उद्गम (सोनमुड़ा)", "कबीर चबूतरा", "अचानकमार क्षेत्र की प्राकृतिक सुंदरता"] },
+      { name: "सक्ती", emoji: "🌊", intro: "गठन: 2022 (मातृ जिला: जांजगीर-चांपा)। वर्तमान स्थिति: दमाऊ धारा जलप्रपात और गुंजी के प्राचीन ऋषभ तीर्थ शिलालेखों के कारण यह पर्यटन मानचित्र पर उभर रहा है।", places: ["दमाऊ धारा क्षेत्र", "तुरी धाम", "गुंजी (ऋषभ तीर्थ)"] },
+      { name: "सारंगढ़-बिलाईगढ़", emoji: "🌾", intro: "गठन: 2022 (मातृ जिला: रायगढ़/बलौदाबाजार)। वर्तमान स्थिति: गोमर्डा वन्यजीव अभयारण्य और चंद्रहासिनी देवी मंदिर के माध्यम से वन्यजीव व धार्मिक पर्यटन को बढ़ावा मिल रहा है।", places: ["गोमर्डा वन्यजीव अभयारण्य क्षेत्र", "सारंगढ़ पैलेस", "चंद्रहासिनी देवी मंदिर (चंद्रपुर)"] }
     ]
   },
-  "राजस्थान": {
-    emoji: "🏜️",
-    districts: [
-      {
-        name: "उदयपुर",
-        emoji: "🌊",
-        intro: "अरावली की पहाड़ियों से घिरा उदयपुर 'झीलों का शहर' कहलाता है।",
-        places: [
-          { name: "पिछोला झील और सज्जनगढ़ वन्यजीव अभयारण्य", city: "उदयपुर (5 किमी)", transport: "उदयपुर सिटी रेलवे स्टेशन व डबोक एयरपोर्ट से ऑटो और टैक्सी उपलब्ध।", lat: 24.5764, lng: 73.6835 }
-        ]
-      },
-      {
-        name: "सिरोही",
-        emoji: "⛰️",
-        intro: "राजस्थान का एकमात्र हिल स्टेशन माउंट आबू इसी जिले में स्थित है।",
-        places: [
-          { name: "नक्की झील और गुरु शिखर (माउंट आबू)", city: "आबू रोड (28 किमी)", transport: "आबू रोड रेलवे स्टेशन से राजस्थान रोडवेज बस व टैक्सी सुविधा।", lat: 24.5926, lng: 72.7156 }
-        ]
-      }
-    ]
-  },
-  "केरल": {
-    emoji: "🌴",
-    districts: [
-      {
-        name: "इडुक्की",
-        emoji: "🍃",
-        intro: "चाय के बागानों और धुंध भरी पहाड़ियों के लिए प्रसिद्ध मुन्नार इसी जिले में स्थित है।",
-        places: [
-          { name: "मुन्नार चाय बागान व एराविकुलम नेशनल पार्क", city: "कोच्चि (110 किमी)", transport: "कोचीन इंटरनेशनल एयरपोर्ट व एर्नाकुलम रेलवे स्टेशन से सीधी बसें।", lat: 10.0889, lng: 77.0595 },
-          { name: "पेरियार वन्यजीव अभयारण्य (थेक्कडी)", city: "कोट्टायम (100 किमी)", transport: "कोट्टायम व मदुरै से नियमित बस व टैक्सी सेवा उपलब्ध।", lat: 9.4622, lng: 77.2368 }
-        ]
-      },
-      {
-        name: "अलप्पुझा",
-        emoji: "🛶",
-        intro: "बैकवॉटर्स और हाउसबोट की सैर के लिए अलप्पुझा (अलेप्पी) विश्व विख्यात है।",
-        places: [
-          { name: "वेम्बनाड झील व अलेप्पी बैकवॉटर्स", city: "कोच्चि (53 किमी)", transport: "अलप्पुझा रेलवे स्टेशन व राष्ट्रीय राजमार्ग 66 द्वारा सुगम पहुँच।", lat: 9.4981, lng: 76.3388 }
-        ]
-      }
-    ]
-  },
-  "मध्य प्रदेश": {
-    emoji: "🐅",
-    districts: [
-      {
-        name: "नर्मदापुरम",
-        emoji: "⛰️",
-        intro: "सतपुड़ा की रानी पचमढ़ी अपने झरनों, गुफाओं और घने जंगलों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "पचमढ़ी (बी फॉल्स व धूपगढ़ चोटी)", city: "पिपरिया (52 किमी)", transport: "पिपरिया रेलवे स्टेशन से टैक्सी और एमपी टूरिज्म की बसें उपलब्ध।", lat: 22.4674, lng: 78.4346 }
-        ]
-      },
-      {
-        name: "जबलपुर",
-        emoji: "🌊",
-        intro: "नर्मदा नदी की संगमरमरी चट्टानों के बीच बहता धुआंधार जलप्रपात अद्भुत दृश्य प्रस्तुत करता है।",
-        places: [
-          { name: "भेड़ाघाट व धुआंधार जलप्रपात", city: "जबलपुर (23 किमी)", transport: "जबलपुर मुख्य रेलवे स्टेशन व एयरपोर्ट से ऑटो, मेट्रो बस व टैक्सी।", lat: 23.1288, lng: 79.8012 }
-        ]
-      }
-    ]
-  },
-  "महाराष्ट्र": {
-    emoji: "🌄",
-    districts: [
-      {
-        name: "सतारा",
-        emoji: "🍓",
-        intro: "सह्याद्रि पर्वतमाला में स्थित महाबलेश्वर और कास पठार प्राकृतिक सुंदरता के केंद्र हैं।",
-        places: [
-          { name: "महाबलेश्वर व कास पठार (फूलों का पठार)", city: "सतारा (25 से 55 किमी) / पुणे (120 किमी)", transport: "पुणे व सतारा से महाराष्ट्र राज्य परिवहन (MSRTC) की नियमित बसें।", lat: 17.9237, lng: 73.6586 }
-        ]
-      },
-      {
-        name: "पुणे",
-        emoji: "🌧️",
-        intro: "मानसून में लोनावला और खंडाला की हरी-भरी घाटियाँ व झरने पर्यटकों को आकर्षित करते हैं।",
-        places: [
-          { name: "लोनावला व खंडाला घाटियाँ", city: "पुणे (65 किमी) / मुंबई (83 किमी)", transport: "लोनावला रेलवे स्टेशन व मुंबई-पुणे एक्सप्रेसवे से सीधी कनेक्टिविटी।", lat: 18.7557, lng: 73.4091 }
-        ]
-      }
-    ]
-  },
-  "मेघालय": {
-    emoji: "🌧️",
-    districts: [
-      {
-        name: "पूर्वी खासी हिल्स",
-        emoji: "💧",
-        intro: "बादलों का घर मेघालय अपनी जीवित जड़ों के पुल और विशाल जलप्रपातों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "चेरापूंजी (नोहकलिकाई जलप्रपात व डबल डेकर रूट ब्रिज)", city: "शिलांग (54 किमी)", transport: "गुवाहाटी रेलवे स्टेशन/एयरपोर्ट से शिलांग होकर टैक्सी व बस सुविधा।", lat: 25.2702, lng: 91.7323 },
-          { name: "मावलिननॉन्ग (एशिया का सबसे स्वच्छ गाँव)", city: "शिलांग (78 किमी)", transport: "शिलांग से पर्यटक टैक्सी द्वारा सुगम सड़क यात्रा।", lat: 25.2017, lng: 91.9161 }
-        ]
-      }
-    ]
-  },
-  "जम्मू और कश्मीर": {
-    emoji: "❄️",
-    districts: [
-      {
-        name: "श्रीनगर",
-        emoji: "🛶",
-        intro: "धरती का स्वर्ग कहा जाने वाला श्रीनगर डल झील और मुगल बागों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "डल झील एवं निशात-शालीमार बाग", city: "श्रीनगर (मुख्य शहर)", transport: "श्रीनगर अंतरराष्ट्रीय हवाई अड्डा व जम्मू तवी से सड़क संपर्क।", lat: 34.1106, lng: 74.8683 }
-        ]
-      },
-      {
-        name: "बारामूला",
-        emoji: "⛷️",
-        intro: "गुलमर्ग अपने बर्फीले मैदानों और विश्व के सबसे ऊँचे गोंडोला केबल कार के लिए मशहूर है।",
-        places: [
-          { name: "गुलमर्ग व गोंडोला रोपवे", city: "श्रीनगर (50 किमी)", transport: "श्रीनगर से नियमित पर्यटक बस व टैक्सी उपलब्ध।", lat: 34.0484, lng: 74.3805 }
-        ]
-      }
-    ]
-  },
-  "अरुणाचल प्रदेश": {
-    emoji: "🏔️",
-    districts: [
-      {
-        name: "तवांग",
-        emoji: "🛕",
-        intro: "बर्फीले पहाड़ों, सेला दर्रे और प्राचीन बौद्ध मठ के लिए तवांग प्रसिद्ध है।",
-        places: [
-          { name: "सेला दर्रा व माधुरी झील", city: "तवांग (35 किमी) / तेजपुर (320 किमी)", transport: "गुवाहाटी व तेजपुर से हेलीकॉप्टर सेवा तथा पर्वतीय सूमो/टैक्सी।", lat: 27.5861, lng: 91.8594 }
-        ]
-      }
-    ]
-  },
-  "असम": {
-    emoji: "🦏",
-    districts: [
-      {
-        name: "गोलाघाट",
-        emoji: "🌿",
-        intro: "एक सींग वाले गैंडे के लिए प्रसिद्ध काजीरंगा राष्ट्रीय उद्यान इसी क्षेत्र में फैला है।",
-        places: [
-          { name: "काजीरंगा राष्ट्रीय उद्यान", city: "जोरहाट (95 किमी) / गुवाहाटी (190 किमी)", transport: "जोरहाट एयरपोर्ट व राष्ट्रीय राजमार्ग 37 से सीधी बस सुविधा।", lat: 26.5775, lng: 93.1711 }
-        ]
-      }
-    ]
-  },
-  "सिक्किम": {
-    emoji: "🏔️",
-    districts: [
-      {
-        name: "गंगटोक",
-        emoji: "❄️",
-        intro: "कंचनजंगा पर्वत के अद्भुत नज़ारों और उच्च पर्वतीय झीलों के लिए प्रसिद्ध।",
-        places: [
-          { name: "त्सोमगो (चांगू) झील व नाथू ला दर्रा", city: "गंगटोक (40 किमी)", transport: "न्यू जलपाईगुड़ी (NJP) रेलवे स्टेशन व बागडोगरा एयरपोर्ट से टैक्सी।", lat: 27.3742, lng: 88.7619 }
-        ]
-      }
-    ]
-  },
-  "कर्नाटक": {
-    emoji: "☕",
-    districts: [
-      {
-        name: "कोडागु (कूर्ग)",
-        emoji: "💧",
-        intro: "भारत का स्कॉटलैंड कहा जाने वाला कूर्ग कॉफी के बागानों और झरनों के लिए जाना जाता है।",
-        places: [
-          { name: "एबी फॉल्स व राजा की सीट (मडिकेरी)", city: "मैसूर (120 किमी) / मंगलुरु (135 किमी)", transport: "मैसूर व बेंगलुरु से KSRTC की नियमित बसें उपलब्ध।", lat: 12.4586, lng: 75.7168 }
-        ]
-      }
-    ]
-  },
-  "तमिलनाडु": {
+   "सरगुजा संभाग": {
     emoji: "⛰️",
     districts: [
-      {
-        name: "नीलगिरि",
-        emoji: "🚂",
-        intro: "नीलगिरि की पहाड़ियों में बसा ऊटी अपने बॉटनिकल गार्डन और टॉय ट्रेन के लिए प्रसिद्ध है।",
-        places: [
-          { name: "ऊटी झील व डोड्डाबेट्टा चोटी", city: "कोयंबटूर (85 किमी)", transport: "मेट्टुपालयम से नीलगिरि माउंटेन रेलवे (टॉय ट्रेन) व बस सेवा।", lat: 11.4102, lng: 76.6950 }
-        ]
-      }
+      { name: "सरगुजा", emoji: "⛰️", intro: "गठन: 1948 (देशी रियासत)। वर्तमान स्थिति: 'छत्तीसगढ़ का शिमला' कहे जाने वाले मैनपाट और विश्व की प्राचीनतम नाट्यशाला रामगढ़ गुफाओं के कारण यह पर्यटन का सिरमौर है।", places: ["मैनपाट", "रामगढ़ की पहाड़ियाँ एवं गुफाएँ", "ठिनठिनी पत्थर", "सीता बेंगरा व जोगीमारा गुफा"] },
+      { name: "कोरिया", emoji: "🌳", intro: "गठन: 1998 (मातृ जिला: सरगुजा)। वर्तमान स्थिति: अमृतधारा जलप्रपात और अकुरी नाला जैसे प्राकृतिक स्थलों के कारण यह प्रकृति प्रेमियों को खूब लुभाता है।", places: ["अमृतधारा जलप्रपात", "अकुरी नाला", "रामदहा जलप्रपात"] },
+      { name: "सूरजपुर", emoji: "💧", intro: "गठन: 2012 (मातृ जिला: सरगुजा)। वर्तमान स्थिति: कुदरगढ़ मंदिर और रकसगंडा जलप्रपात यहाँ धार्मिक व साहसिक पर्यटन को बढ़ावा दे रहे हैं।", places: ["कुदरगढ़ मंदिर", "रकसगंडा जलप्रपात क्षेत्र", "तमोर पिंगला अभयारण्य"] },
+      { name: "बलरामपुर-रामानुजगंज", emoji: "🌳", intro: "गठन: 2012 (मातृ जिला: सरगुजा)। वर्तमान स्थिति: तातापानी के प्राकृतिक गर्म जलस्रोत और डीपाडीह पुरातात्विक धरोहर के रूप में यह अद्वितीय पर्यटन केंद्र है।", places: ["तातापानी गर्म जलस्रोत", "सेमरसोत अभयारण्य", "डीपाडीह पुरातात्विक स्थल"] },
+      { name: "जशपुर", emoji: "⛰️", intro: "गठन: 1998 (मातृ जिला: रायगढ़)। वर्तमान स्थिति: अपने पाट प्रदेश, रानीदाह जलप्रपात और कैलाश गुफा के साथ यह एडवेंचर और नेचर टूरिज्म का केंद्र है।", places: ["रानीदाह जलप्रपात", "देशदेखा क्षेत्र", "कैलाश गुफा क्षेत्र", "बादलखोल अभयारण्य"] },
+      { name: "मनेन्द्रगढ़-चिरमिरी-भरतपुर", emoji: "🌲", intro: "गठन: 2022 (मातृ जिला: कोरिया)। वर्तमान स्थिति: 28 करोड़ वर्ष पुराने मरीन फॉसिल पार्क और चिरमिरी की पहाड़ियों के कारण यह जिओ-टूरिज्म का प्रमुख स्थल बन गया है।", places: ["मनेन्द्रगढ़ गोंडवाना मरीन फॉसिल पार्क", "चिरमिरी के पहाड़ी दृश्य", "सिद्ध बाबा मंदिर"] }
     ]
   },
-  "गुजरात": {
-    emoji: "🦁",
-    districts: [
-      {
-        name: "कच्छ",
-        emoji: "🏜️",
-        intro: "सफेद नमक का विशाल रेगिस्तान 'कच्छ का रण' पूर्णिमा की रात में चाँदी सा चमकता है।",
-        places: [
-          { name: "सफेद रण (धोरडो)", city: "भुज (85 किमी)", transport: "भुज रेलवे स्टेशन व एयरपोर्ट से बस व पर्यटक कैब उपलब्ध।", lat: 23.8333, lng: 69.5167 }
-        ]
-      },
-      {
-        name: "जूनागढ़",
-        emoji: "🦁",
-        intro: "एशियाई शेरों का एकमात्र प्राकृतिक निवास स्थान गिर वन इसी क्षेत्र में है।",
-        places: [
-          { name: "सासन गिर राष्ट्रीय उद्यान", city: "जूनागढ़ (60 किमी)", transport: "जूनागढ़ व वेरावल रेलवे स्टेशन से सड़क मार्ग द्वारा सुगम पहुँच।", lat: 21.1243, lng: 70.8242 }
-        ]
-      }
-    ]
-  },
-  "पश्चिम बंगाल": {
-    emoji: "🍃",
-    districts: [
-      {
-        name: "दार्जिलिंग",
-        emoji: "🏔️",
-        intro: "चाय के बागानों और टाइगर हिल से सूर्योदय के नज़ारे के लिए दार्जिलिंग प्रसिद्ध है।",
-        places: [
-          { name: "टाइगर हिल व बतासिया लूप", city: "सिलीगुड़ी (65 किमी)", transport: "न्यू जलपाईगुड़ी (NJP) से हिमालयन टॉय ट्रेन व शेयरिंग जीप।", lat: 27.0410, lng: 88.2663 }
-        ]
-      }
-    ]
-  },
-    "उत्तर प्रदेश": {
-    emoji: "🕊️",
-    districts: [
-      {
-        name: "सोनभद्र",
-        emoji: "💧",
-        intro: "विंध्य और कैमूर पहाड़ियों के बीच स्थित सोनभद्र अपने झरनों और प्राकृतिक गुफाओं के लिए जाना जाता है।",
-        places: [
-          { name: "मुक्खा जलप्रपात व सलखन फॉसिल पार्क", city: "रॉबर्ट्सगंज (15 किमी) / वाराणसी (95 किमी)", transport: "वाराणसी व चोपन रेलवे स्टेशन से बस व निजी वाहन उपलब्ध।", lat: 24.5880, lng: 83.0650 }
-        ]
-      }
-    ]
-  },
-  "बिहार": {
-    emoji: "🏞️",
-    districts: [
-      {
-        name: "नालंदा",
-        emoji: "🌿",
-        intro: "पाँच पहाड़ियों से घिरा राजगीर गर्म जल के कुंडों, ग्लास ब्रिज और घने जंगलों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "राजगीर नेचर सफारी (ग्लास ब्रिज) व घोड़ा कटोरा झील", city: "पटना (100 किमी)", transport: "राजगीर रेलवे स्टेशन व पटना से सीधी बस सुविधा।", lat: 25.0185, lng: 85.4169 }
-        ]
-      }
-    ]
-  },
-  "ओडिशा": {
-    emoji: "🌊",
-    districts: [
-      {
-        name: "पुरी / खोरधा",
-        emoji: "🦩",
-        intro: "एशिया की सबसे बड़ी खारे पानी की झील चिल्का प्रवासी पक्षियों और डॉल्फिन के लिए प्रसिद्ध है।",
-        places: [
-          { name: "चिल्का झील (सतपाड़ा व बरकुल)", city: "भुवनेश्वर (100 किमी) / पुरी (50 किमी)", transport: "बालूगांव रेलवे स्टेशन व भुवनेश्वर से नियमित बस सेवा।", lat: 19.7180, lng: 85.3206 }
-        ]
-      }
-    ]
-  },
-    "गोवा": {
-    emoji: "🏖️",
-    districts: [
-      {
-        name: "दक्षिण गोवा",
-        emoji: "💧",
-        intro: "समुद्री तटों के साथ-साथ गोवा के पश्चिमी घाट में दूधसागर जैसा विशाल जलप्रपात स्थित है।",
-        places: [
-          { name: "दूधसागर जलप्रपात व भगवान महावीर अभयारण्य", city: "मडगांव (45 किमी)", transport: "कुलेम रेलवे स्टेशन से वन विभाग की जीप सफारी द्वारा पहुँच।", lat: 15.3144, lng: 74.3143 }
-        ]
-      }
-    ]
-  },
-  "झारखंड": {
-    emoji: "🌲",
-    districts: [
-      {
-        name: "लातेहार",
-        emoji: "⛰️",
-        intro: "छोटानागपुर की रानी नेतरहाट और बेतला नेशनल पार्क प्राकृतिक सौंदर्य से भरपूर हैं।",
-        places: [
-          { name: "नेतरहाट व लोध जलप्रपात", city: "रांची (155 किमी)", transport: "रांची रेलवे स्टेशन व एयरपोर्ट से सीधी बस एवं टैक्सी सुविधा।", lat: 23.4712, lng: 84.2673 }
-        ]
-      }
-    ]
-  },
-  "आंध्र प्रदेश": {
-    emoji: "🌄",
-    districts: [
-      {
-        name: "अल्लूरी सीताराम राजू",
-        emoji: "☕",
-        intro: "पूर्वी घाट की खूबसूरत अराकू घाटी और बोरा गुफाएँ आंध्र प्रदेश का प्रमुख प्राकृतिक केंद्र हैं।",
-        places: [
-          { name: "अराकू घाटी व बोरा गुफाएँ", city: "विशाखापत्तनम (115 किमी)", transport: "विशाखापत्तनम से विस्टाडोम ट्रेन व आंध्र प्रदेश पर्यटन की बसें।", lat: 18.3273, lng: 82.8775 }
-        ]
-      }
-    ]
-  },
-    "तेलंगाना": {
-    emoji: "💧",
-    districts: [
-      {
-        name: "आदिलाबाद",
-        emoji: "🌊",
-        intro: "कदम नदी पर स्थित कुंतला जलप्रपात तेलंगाना का सबसे ऊँचा झरना है।",
-        places: [
-          { name: "कुंतला जलप्रपात", city: "निर्मल (45 किमी) / हैदराबाद (260 किमी)", transport: "हैदराबाद व आदिलाबाद से TSRTC बस व टैक्सी उपलब्ध।", lat: 19.2856, lng: 78.5019 }
-        ]
-      }
-    ]
-  },
-  "पंजाब": {
-    emoji: "🌾",
-    districts: [
-      {
-        name: "तरनतारन",
-        emoji: "🦆",
-        intro: "ब्यास और सतलुज नदियों के संगम पर स्थित हरिके वेटलैंड प्रवासी पक्षियों का घर है।",
-        places: [
-          { name: "हरिके पट्टन पक्षी विहार", city: "अमृतसर (55 किमी)", transport: "अमृतसर व फिरोजपुर से सड़क मार्ग द्वारा आसान पहुँच।", lat: 31.1536, lng: 74.9614 }
-        ]
-      }
-    ]
-  },
-  "हरियाणा": {
-    emoji: "🌲",
-    districts: [
-      {
-        name: "पंचकूला",
-        emoji: "⛰️",
-        intro: "शिवालिक पहाड़ियों में बसा मोरनी हिल्स हरियाणा का एकमात्र पर्वतीय स्थल है।",
-        places: [
-          { name: "मोरनी हिल्स व टिक्कर ताल झील", city: "चंडीगढ़ (45 किमी)", transport: "चंडीगढ़ व पंचकूला से हरियाणा रोडवेज बस व टैक्सी सुविधा।", lat: 30.6928, lng: 77.0811 }
-        ]
-      }
-    ]
-  },
-  "मणिपुर": {
-    emoji: "🪷",
-    districts: [
-      {
-        name: "बिष्णुपुर",
-        emoji: "🌊",
-        intro: "दुनिया के एकमात्र तैरते हुए राष्ट्रीय उद्यान केबुल लामजाओ और लोकतक झील के लिए प्रसिद्ध।",
-        places: [
-          { name: "लोकतक झील (तैरते द्वीप)", city: "इम्फाल (48 किमी)", transport: "इम्फाल एयरपोर्ट से मोइरांग तक नियमित बस व टैक्सी।", lat: 24.5586, lng: 93.8147 }
-        ]
-      }
-    ]
-  },
-  "मिजोरम": {
-    emoji: "⛰️",
-    districts: [
-      {
-        name: "सेरछिप",
-        emoji: "💧",
-        intro: "घने बाँस के जंगलों के बीच गिरता वानतांग जलप्रपात मिजोरम का सबसे ऊँचा झरना है।",
-        places: [
-          { name: "वानतांग जलप्रपात", city: "आइजोल (90 किमी)", transport: "आइजोल एयरपोर्ट व शहर से सुमो टैक्सी सेवा उपलब्ध।", lat: 23.2556, lng: 92.7531 }
-        ]
-      }
-    ]
-  },
-    "नागालैंड": {
-    emoji: "🌿",
-    districts: [
-      {
-        name: "कोहिमा",
-        emoji: "🌸",
-        intro: "समुद्र तल से 2452 मीटर ऊँची दजुकोउ घाटी अपने मौसमी जंगली फूलों के लिए प्रसिद्ध है।",
-        places: [
-          { name: "दजुकोउ घाटी (Dzukou Valley)", city: "कोहिमा (25 किमी)", transport: "दीमापुर रेलवे स्टेशन से कोहिमा होकर विस्वेमा तक टैक्सी।", lat: 25.5619, lng: 94.0725 }
-        ]
-      }
-    ]
-  },
-  "त्रिपुरा": {
-    emoji: "🏞️",
-    districts: [
-      {
-        name: "सिपाहीजला",
-        emoji: "🏰",
-        intro: "रुद्रसागर झील के बीच बना जल महल नीरमहल और वन्यजीव अभयारण्य प्रमुख आकर्षण हैं।",
-        places: [
-          { name: "रुद्रसागर झील व नीरमहल", city: "अगरतला (53 किमी)", transport: "अगरतला रेलवे स्टेशन व एयरपोर्ट से नियमित बस सुविधा।", lat: 23.4912, lng: 91.3094 }
-        ]
-      }
-    ]
-  },
-  "अंडमान और निकोबार": {
-    emoji: "🏝️",
-    districts: [
-      {
-        name: "दक्षिण अंडमान",
-        emoji: "🏖️",
-        intro: "नीले समुद्र, कोरल रीफ और सफेद रेत वाले द्वीपों के लिए विश्व प्रसिद्ध।",
-        places: [
-          { name: "राधानगर बीच (हैवलॉक द्वीप)", city: "पोर्ट ब्लेयर (55 किमी समुद्री मार्ग)", transport: "पोर्ट ब्लेयर एयरपोर्ट से सरकारी व निजी क्रूज/फेरी सेवा।", lat: 11.9845, lng: 92.9508 }
-        ]
-      }
-    ]
-  },
-  "लद्दाख": {
-    emoji: "🏔️",
-    districts: [
-      {
-        name: "लेह",
-        emoji: "🌊",
-        intro: "रंग बदलने वाली पैंगोंग झील और नुब्रा घाटी के बर्फीले रेगिस्तान के लिए प्रसिद्ध।",
-        places: [
-          { name: "पैंगोंग त्सो झील व नुब्रा वैली", city: "लेह (150 किमी)", transport: "लेह कुशोक बकुला एयरपोर्ट व मनाली-लेह राजमार्ग से टैक्सी।", lat: 33.7595, lng: 78.6674 }
-        ]
-      }
-    ]
-  },
-  "दिल्ली (NCT)": {
+  "बस्तर संभाग": {
     emoji: "🌳",
     districts: [
-      {
-        name: "दक्षिण दिल्ली",
-        emoji: "🦚",
-        intro: "राजधानी के बीचों-बीच अरावली की पहाड़ियों में फैला विशाल प्राकृतिक वन क्षेत्र।",
-        places: [
-          { name: "असोला भट्टी वन्यजीव अभयारण्य व भारद्वाज झील", city: "नई दिल्ली (मुख्य शहर)", transport: "दिल्ली मेट्रो (तुगलकाबाद स्टेशन) व डीटीसी बस से आसान पहुँच।", lat: 28.4817, lng: 77.2667 }
-        ]
-      }
-    ]
-  },
-  "चंडीगढ़": {
-    emoji: "🚣",
-    districts: [
-      {
-        name: "चंडीगढ़",
-        emoji: "🌿",
-        intro: "शिवालिक की तलहटी में स्थित सुखना झील और रॉक गार्डन प्रमुख आकर्षण हैं।",
-        places: [
-          { name: "सुखना झील", city: "चंडीगढ़", transport: "चंडीगढ़ रेलवे स्टेशन व एयरपोर्ट से सीटीयू बस व ऑटो उपलब्ध।", lat: 30.7421, lng: 76.8188 }
-        ]
-      }
-    ]
-  },
-  "पुडुचेरी": {
-    emoji: "🏖️",
-    districts: [
-      {
-        name: "पुडुचेरी",
-        emoji: "🌊",
-        intro: "शांत समुद्री तट और ऑरोविले के हरे-भरे पारिस्थितिक वन।",
-        places: [
-          { name: "पैराडाइज बीच व पिचावरम मैंग्रोव वन", city: "पुडुचेरी (8 से 60 किमी)", transport: "चेन्नई से ईस्ट कोस्ट रोड (ECR) द्वारा बस व टैक्सी सुविधा।", lat: 11.8833, lng: 79.8167 }
-        ]
-      }
-    ]
-  },
-  "लक्षद्वीप": {
-    emoji: "🐠",
-    districts: [
-      {
-        name: "कवरत्ती / अगाती",
-        emoji: "🏝️",
-        intro: "अरब सागर में स्थित कोरल द्वीप जो स्कूबा डाइविंग और लैगून के लिए प्रसिद्ध हैं।",
-        places: [
-          { name: "अगाती व बंगारम द्वीप लैगून", city: "कोच्चि (450 किमी)", transport: "कोच्चि से अगाती द्वीप के लिए सीधी उड़ान और यात्री जहाज।", lat: 10.8583, lng: 72.1944 }
-        ]
-      }
-    ]
-  },
-  "दादरा और नगर हवेली एवं दमन और दीव": {
-    emoji: "🌊",
-    districts: [
-      {
-        name: "दीव / सिलवासा",
-        emoji: "🏖️",
-        intro: "शांत समुद्र तट और हरे-भरे वन उद्यानों का सुंदर संगम।",
-        places: [
-          { name: "नागोआ बीच व दुधनी झील", city: "वापी / सोमनाथ (30 से 90 किमी)", transport: "वापी व वेरावल रेलवे स्टेशन से नियमित बस एवं टैक्सी।", lat: 20.7069, lng: 70.9225 }
-        ]
-      }
+      { name: "बस्तर", emoji: "💧", intro: "गठन: 1948 (देशी रियासत)। वर्तमान स्थिति: 'भारत का निआग्रा' चित्रकोट जलप्रपात, तीरथगढ़ और विश्व प्रसिद्ध बस्तर दशहरा के कारण यह वैश्विक पर्यटन का केंद्र है।", places: ["चित्रकोट जलप्रपात", "तीरथगढ़ जलप्रपात", "कांगेर घाटी राष्ट्रीय उद्यान", "बस्तर की जनजातीय संस्कृति", "कुटुमसर एवं डंडक गुफाएँ", "दलपत सागर"] },
+      { name: "दंतेवाड़ा", emoji: "🛕", intro: "गठन: 1998 (मातृ जिला: बस्तर)। वर्तमान स्थिति: माँ दंतेश्वरी शक्तिपीठ और बारसूर के ऐतिहासिक मंदिरों के साथ यह आस्था और इतिहास का संगम है।", places: ["दंतेश्वरी मंदिर", "बैलाडीला की पहाड़ियाँ", "बारसूर (बत्तीसा मंदिर, मामा-भांजा मंदिर)"] },
+      { name: "उत्तर बस्तर कांकेर", emoji: "🌳", intro: "गठन: 1998 (मातृ जिला: बस्तर)। वर्तमान स्थिति: ऐतिहासिक गड़िया पहाड़ और मलाझकुडुम जलप्रपात के साथ यह ट्रैकिंग व प्राकृतिक पर्यटन के लिए जाना जाता है।", places: ["कांकेर की पहाड़ियाँ", "गड़िया पहाड़", "मलाझकुडुम जलप्रपात", "कांकेर पैलेस"] },
+      { name: "नारायणपुर", emoji: "🎭", intro: "गठन: 2007 (मातृ जिला: बस्तर)। वर्तमान स्थिति: अबूझमाड़ के अछूते जंगलों और अद्वितीय हस्तशिल्प संस्कृति के कारण यह एथनो-टूरिज्म का केंद्र है।", places: ["अबूझमाड़ क्षेत्र", "काकड़ी जलप्रपात", "नारायणपुर हस्तशिल्प बाजार"] },
+      { name: "बीजापुर", emoji: "🌲", intro: "गठन: 2007 (मातृ जिला: दंतेवाड़ा)। वर्तमान स्थिति: इंद्रावती राष्ट्रीय उद्यान और जैव विविधता के कारण वन्यजीव पर्यटन की अपार संभावनाओं से जुड़ा है।", places: ["इंद्रावती राष्ट्रीय उद्यान क्षेत्र", "भैरमगढ़ अभयारण्य", "पामेड़ अभयारण्य", "लंका जलप्रपात", "भद्रकाली मंदिर"] },
+      { name: "कोंडागांव", emoji: "🧶", intro: "गठन: 2012 (मातृ जिला: बस्तर)। वर्तमान स्थिति: 'शिल्प नगरी' के रूप में ढोकरा मेटल क्राफ्ट और केसकाल घाटी के सर्पिराव मार्ग पर्यटकों को आकर्षित करते हैं।", places: ["बेल मेटल और हस्तशिल्प केंद्र", "केसकाल घाटी", "गढ़धनोरा पुरातात्विक स्थल"] },
+      { name: "सुकमा", emoji: "🌳", intro: "गठन: 2012 (मातृ जिला: दंतेवाड़ा)। वर्तमान स्थिति: शबरी नदी के तटीय सौंदर्य और दुधमा जलप्रपात के साथ प्राकृतिक सुंदरता का अनूठा खजाना समेटे हुए है।", places: ["शबरी नदी क्षेत्र", "दुधमा जलप्रपात", "तुंगल बांध", "चित्तलूर"] }
     ]
   }
 };
-
-// ==========================================
-// 2. MYSTERY PLACES ONLY DATA (रहस्यमयी स्थान)
-// ==========================================
-const mysteryPlacesData = [
-  {
-    name: "रूपकुंड (कंकाल झील)",
-    state: "उत्तराखंड (चमोली)",
-    mystery: "समुद्र तल से 16,500 फीट की ऊँचाई पर स्थित इस बर्फीली झील के किनारे सैकड़ों प्राचीन मानव कंकाल पाए गए हैं, जिनका रहस्य आज भी वैज्ञानिकों को हैरान करता है।",
-    city: "गोपेश्वर / लोहाजंग",
-    transport: "काठगोदाम रेलवे स्टेशन से लोहाजंग तक सड़क मार्ग, आगे पैदल ट्रेक।"
-  },
-  {
-    name: "भानगढ़ का किला",
-    state: "राजस्थान (अलवर)",
-    mystery: "17वीं सदी का यह किला भारत के सबसे रहस्यमयी स्थानों में गिना जाता है। भारतीय पुरातत्व सर्वेक्षण (ASI) द्वारा यहाँ सूर्यास्त के बाद प्रवेश वर्जित किया गया है।",
-    city: "जयपुर (85 किमी) / अलवर (90 किमी)",
-    transport: "जयपुर एयरपोर्ट व दौसा रेलवे स्टेशन से टैक्सी और बस उपलब्ध।"
-  },
-  {
-    name: "लेपाक्षी मंदिर (झूलता हुआ स्तंभ)",
-    state: "आंध्र प्रदेश (श्री सत्य साईं जिला)",
-    mystery: "16वीं सदी के इस मंदिर में 70 स्तंभ हैं, जिनमें से एक विशाल पत्थर का स्तंभ जमीन को बिल्कुल नहीं छूता—उसके नीचे से कपड़ा आर-पार निकाला जा सकता है।",
-    city: "हिंदूपुर (15 किमी) / बेंगलुरु (120 किमी)",
-    transport: "बेंगलुरु एयरपोर्ट व हिंदूपुर रेलवे स्टेशन से सीधी बस सुविधा।"
-  },
-  {
-    name: "जतिंगा घाटी (पक्षियों का रहस्य)",
-    state: "असम (दीमा हसाओ)",
-    mystery: "मानसून के अंत में अमावस्या की धुंध भरी रातों में यहाँ प्रवासी पक्षी असामान्य व्यवहार करते हैं, जिसका सटीक वैज्ञानिक कारण आज भी शोध का विषय है।",
-    city: "हाफलोंग (9 किमी)",
-    transport: "गुवाहाटी से हाफलोंग तक ट्रेन और पर्वतीय सड़क मार्ग।"
-  },
-  {
-    name: "मैग्नेटिक हिल (चुंबकीय पहाड़ी)",
-    state: "लद्दाख (लेह)",
-    mystery: "यहाँ गुरुत्वाकर्षण के विपरीत गाड़ियाँ बिना इंजन चालू किए ढलान पर ऊपर की ओर खिंचती हुई प्रतीत होती हैं।",
-    city: "लेह (30 किमी)",
-    transport: "लेह-कारगिल राजमार्ग पर स्थित, लेह शहर से टैक्सी द्वारा 30 मिनट का सफर।"
-  },
-  {
-    name: "उल्टा पानी (बिसरपानी)",
-    state: "छत्तीसगढ़ (सरगुजा - मैनपाट)",
-    mystery: "मैनपाट के बिसरपानी में पानी नीचे की ओर बहने के बजाय ऊपर पहाड़ी की दिशा में बहता हुआ दिखाई देता है, जो एक अद्भुत ऑप्टिकल और गुरुत्वाकर्षण रहस्य है।",
-    city: "अंबिकापुर (45 किमी)",
-    transport: "अंबिकापुर से मैनपाट मार्ग पर निजी वाहन व टैक्सी उपलब्ध।"
-  },
-  {
-    name: "करणी माता मंदिर (चूहों का मंदिर)",
-    state: "राजस्थान (बीकानेर - देशनोक)",
-    mystery: "इस मंदिर में 25,000 से अधिक काले चूहे (काबा) रहते हैं, लेकिन आश्चर्यजनक रूप से आज तक यहाँ कभी कोई बीमारी नहीं फैली और सफेद चूहे का दिखना शुभ माना जाता है।",
-    city: "बीकानेर (30 किमी)",
-    transport: "देशनोक रेलवे स्टेशन व बीकानेर से नियमित बस सुविधा।"
-  },
-  {
-    name: "लोकतक झील के तैरते द्वीप (फुमदी)",
-    state: "मणिपुर (बिष्णुपुर)",
-    mystery: "इस झील में मिट्टी और वनस्पतियों से बने विशाल गोल द्वीप पानी पर तैरते रहते हैं, जिन पर लोग घर बनाकर रहते हैं।",
-    city: "इम्फाल (48 किमी)",
-    transport: "इम्फाल हवाई अड्डे से सड़क मार्ग द्वारा 1 घंटे की दूरी।"
-  }
-];
-
-// 
-  ==========================================
-// RENDER 1: ALL STATES -> DISTRICTS -> PLACES
-// ==========================================
-const stateGrid = document.getElementById("stateGrid");
-let currentSelectedState = "";
-
-function renderStates(query = "") {
-  stateGrid.innerHTML = "";
-  const stateNames = Object.keys(indiaStatesData).filter(s =>
-    query === "" || s.toLowerCase().includes(query)
-  );
-
-  if (stateNames.length === 0) {
-    stateGrid.innerHTML = "<p style='grid-column: 1/-1; text-align:center;'>इस नाम से कोई राज्य नहीं मिला।</p>";
-    return;
-  }
-
-  stateNames.forEach(stateName => {
-    const stateObj = indiaStatesData[stateName];
+  const divisionGrid = document.getElementById("divisionGrid");
+function renderDivisions() {
+  divisionGrid.innerHTML = "";
+  Object.keys(divisionData).forEach(divName => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "state-card";
+    card.className = "division-card";
     card.innerHTML = `
-      <span style="font-size: 32px; display:block;">${stateObj.emoji}</span>
-      <h3 style="margin: 8px 0 4px; color: #163c32; font-size: 17px;">${stateName}</h3>
-      <p style="font-size: 12px; color: #617268; margin: 0;">जिले देखें →</p>
+      <span style="font-size: 32px;">${divisionData[divName].emoji}</span>
+      <h3 style="margin: 10px 0 5px; color: #163c32;">${divName}</h3>
+      <p style="font-size: 13px; color: #617268; margin: 0;">क्लिक करके जिले देखें</p>
     `;
-    card.addEventListener("click", () => openState(stateName));
-    stateGrid.appendChild(card);
+    card.addEventListener("click", () => openDivision(divName));
+    divisionGrid.appendChild(card);
   });
 }
-renderStates();
+renderDivisions();
 
-document.getElementById("stateSearch").addEventListener("input", function() {
-  renderStates(this.value.trim().toLowerCase());
-});
+let currentSelectedDivision = "";
 
-function openState(stateName) {
-  currentSelectedState = stateName;
-  document.getElementById("stateView").classList.add("hidden");
+function openDivision(divName) {
+  currentSelectedDivision = divName;
+  document.getElementById("divisionView").classList.add("hidden");
   document.getElementById("districtView").classList.remove("hidden");
-  document.getElementById("selectedStateTitle").textContent = `🇮🇳 ${stateName} के प्रमुख जिले`;
-  document.getElementById("sectionSubtitle").textContent = `${stateName} के किसी भी जिले पर टच करके वहाँ के प्राकृतिक स्थल देखें।`;
-  document.getElementById("districtSearch").value = "";
-  renderDistrictList(stateName, "");
+  document.getElementById("selectedDivisionTitle").textContent = `📂 ${divName} के अंतर्गत आने वाले जिले`;
+  document.getElementById("sectionSubtitle").textContent = `${divName} के किसी भी जिले पर क्लिक करके उसकी पर्यटन गाइड देखें।`;
+  renderDistrictList(divName, "");
 }
-
-function showStates() {
+  function showDivisions() {
   document.getElementById("districtView").classList.add("hidden");
   document.getElementById("details").classList.add("hidden");
-  document.getElementById("stateView").classList.remove("hidden");
-  document.getElementById("sectionSubtitle").textContent = "पहले भारत का राज्य चुनें, फिर उस राज्य के जिले और प्राकृतिक स्थल दिखाई देंगे।";
-  }
-  function showDistrictsBack() {
+  document.getElementById("divisionView").classList.remove("hidden");
+  document.getElementById("sectionSubtitle").textContent = "पहले अपना संभाग चुनें, फिर उस संभाग के जिले दिखाई देंगे।";
+}
+
+function showDistrictsBack() {
   document.getElementById("details").classList.add("hidden");
   document.getElementById("districtView").classList.remove("hidden");
 }
 
-function renderDistrictList(stateName, query) {
+function renderDistrictList(divName, query) {
   const grid = document.getElementById("districtGrid");
   grid.innerHTML = "";
+  const districtsList = [];
+  divisionData[divName].districts.forEach(d => {
+    districtsList.push(d);
+  });
 
-  const districts = indiaStatesData[stateName].districts.filter(d =>
-    query === "" || d.name.toLowerCase().includes(query)
-  );
+  const filtered = districtsList.filter(d => query === "" || d.name.toLowerCase().includes(query));
 
-  if (districts.length === 0) {
+  if (filtered.length === 0) {
     grid.textContent = "इस नाम से कोई जिला नहीं मिला।";
     return;
   }
 
-  districts.forEach(district => {
+  filtered.forEach(district => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "district-card";
     button.innerHTML = `
       <span class="emoji">${district.emoji}</span>
       <strong>${district.name} जिला</strong>
-      <small>प्राकृतिक स्थल देखें →</small>
+      <small>पर्यटन गाइड देखें →</small>
     `;
-    button.addEventListener("click", () => openDistrict(stateName, district));
+    button.addEventListener("click", () => openDistrict(divName, district));
     grid.appendChild(button);
   });
-}
-
-document.getElementById("districtSearch").addEventListener("input", function() {
-  renderDistrictList(currentSelectedState, this.value.trim().toLowerCase());
+  }
+  document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.trim().toLowerCase();
+  renderDistrictList(currentSelectedDivision, query);
 });
 
-function openDistrict(stateName, district) {
-  document.getElementById("districtTitle").textContent = `${district.emoji} ${district.name} जिला (${stateName})`;
+function openDistrict(divName, district) {
+  document.getElementById("districtTitle").textContent = district.emoji + " " + district.name + " जिला";
   document.getElementById("districtIntro").textContent = district.intro;
 
   const placesContainer = document.getElementById("places");
   placesContainer.innerHTML = "";
 
-  district.places.forEach((placeObj, index) => {
+  district.places.forEach((placeName, index) => {
     const placeDiv = document.createElement("div");
     placeDiv.className = "place";
     placeDiv.innerHTML = `
-      <button type="button" class="place-button">${index + 1}. 🌿 ${placeObj.name} (टच करें)</button>
+      <button type="button" class="place-button">${index + 1}. ${placeName}</button>
       <div class="place-info hidden">
-        <p style="margin: 4px 0;"><strong>🏙️ आसपास का प्रमुख शहर:</strong> ${placeObj.city}</p>
-        <p style="margin: 4px 0;"><strong>🚆🚌 परिवहन सुविधा:</strong> ${placeObj.transport}</p>
+        <p style="margin: 4px 0;"><strong>1) संबंधित क्षेत्र:</strong> ${district.name} जिला अंतर्गत प्रमुख स्थल</p>
+        <p style="margin: 4px 0;"><strong>2) परिवहन:</strong> ${district.name} जिला मुख्यालय से स्थानीय बस, टैक्सी व सड़क मार्ग द्वारा आसानी से पहुँचा जा सकता है।</p>
       </div>
     `;
-
     const btn = placeDiv.querySelector(".place-button");
     const info = placeDiv.querySelector(".place-info");
     btn.addEventListener("click", () => {
@@ -1478,144 +722,69 @@ function openDistrict(stateName, district) {
 
     placesContainer.appendChild(placeDiv);
   });
+
   document.getElementById("districtView").classList.add("hidden");
   document.getElementById("details").classList.remove("hidden");
   document.getElementById("details").scrollIntoView({ behavior: 'smooth' });
 }
 
-// ==========================================
-// RENDER 2: MYSTERY PLACES ONLY
-// ==========================================
-function renderMysteryPlaces() {
-  const grid = document.getElementById("mysteryGrid");
-  grid.innerHTML = "";
-
-  mysteryPlacesData.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "mystery-item";
-    card.innerHTML = `
-      <span class="mystery-badge">🔮 रहस्यमयी स्थल • ${item.state}</span>
-      <h3>${item.name}</h3>
-      <p>${item.mystery}</p>
-      <p style="margin-top:10px; font-size:13px; color:#5c240c;"><strong>🏙️ नज़दीकी शहर:</strong> ${item.city}</p>
-      <p style="font-size:13px; color:#5c240c;"><strong>🚆 परिवहन:</strong> ${item.transport}</p>
-    `;
-    grid.appendChild(card);
-  });
-}
-renderMysteryPlaces();
-
-// ==========================================
-// RENDER 3: INDIA MAP WITH STATE -> DISTRICT FILTER
-// ==========================================
+function go(sectionId) {
+  document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  }
+  /* MAP & TRANSPORT ANIMATION LOGIC */
 let map = null;
 let mapMarkersLayer = null;
+let currentRouteLine = null;
 
-// Populate State Dropdown for Map
-const mapStateSelect = document.getElementById("mapStateSelect");
-Object.keys(indiaStatesData).forEach(stateName => {
-  const opt = document.createElement("option");
-  opt.value = stateName;
-  opt.textContent = stateName;
-  mapStateSelect.appendChild(opt);
-});
-
-function onMapStateChange() {
-  const selectedState = mapStateSelect.value;
-  const distSelect = document.getElementById("mapDistrictSelect");
-  distSelect.innerHTML = '<option value="all">-- सभी जिले --</option>';
-
-  if (selectedState !== "all" && indiaStatesData[selectedState]) {
-    indiaStatesData[selectedState].districts.forEach(d => {
-      const opt = document.createElement("option");
-      opt.value = d.name;
-      opt.textContent = d.name;
-      distSelect.appendChild(opt);
-    });
-  }
-  updateMapMarkers();
-  }
-  function onMapDistrictChange() {
-  updateMapMarkers();
-}
-
-function resetMapFilters() {
-  mapStateSelect.value = "all";
-  document.getElementById("mapDistrictSelect").innerHTML = '<option value="all">-- सभी जिले --</option>';
-  document.getElementById("mapInfoBox").classList.add("hidden");
-  updateMapMarkers();
-  if (map) {
-    map.setView([22.5937, 78.9629], 5);
-  }
-}
+const mapLocations = [
+  { id: 1, name: "चित्रकोट जलप्रपात", cat: "natural", lat: 19.2083, lng: 81.7001, desc: "इंद्रावती नदी पर स्थित भारत का सबसे चौड़ा जलप्रपात।", transport: "🚆 नज़दीकी रेलवे जंक्शन: जगदलपुर (39 किमी) | 🚌 बस व टैक्सी सुविधा उपलब्ध" },
+  { id: 2, name: "दंतेश्वरी मंदिर", cat: "temple", lat: 18.9000, lng: 81.3500, desc: "माँ दंतेश्वरी का ऐतिहासिक और पवित्र शक्तिपीठ।", transport: "🚆 नज़दीकी स्टेशन: दंतेवाड़ा | 🚌 रायपुर से सीधी बस सेवा" },
+  { id: 3, name: "भोरमदेव मंदिर", cat: "temple", lat: 22.1000, lng: 81.1500, desc: "छत्तीसगढ़ का खजुराहो, कबीरधाम जिले में स्थित प्राचीन मंदिर।", transport: "🚆 नज़दीकी जंक्शन: रायपुर / दुर्ग (110 किमी) | 🚌 नियमित बसें" },
+  { id: 4, name: "सिरपुर ऐतिहासिक स्थल", cat: "cultural", lat: 21.3361, lng: 82.1764, desc: "महानदी के तट पर बौद्ध विहार और प्राचीन ईंटों का लक्ष्मण मंदिर।", transport: "🚆 नज़दीकी स्टेशन: महासमुंद (35 किमी) | 🚌 सड़क परिवहन उपलब्ध" },
+  { id: 5, name: "तीरथगढ़ जलप्रपात", cat: "natural", lat: 18.9800, lng: 81.8200, desc: "मुंगावहार नदी पर स्थित बहुस्तरीय सुंदर जलप्रपात।", transport: "🚆 नज़दीकी स्टेशन: जगदलपुर (35 किमी) | 🚌 टैक्सी और बसें" },
+  { id: 6, name: "मैनपाट (छोटा तिब्बत)", cat: "natural", lat: 22.8250, lng: 83.2500, desc: "छत्तीसगढ़ का शिमला, सुंदर पहाड़ियाँ और बौद्ध मठ।", transport: "🚆 नज़दीकी जंक्शन: अंबिकापुर (50 किमी) | 🚌 पर्वतीय बस सेवा" }
+];
 
 function initMap() {
   if (map) {
     map.invalidateSize();
     return;
   }
-  // Centered on India
-  map = L.map('indiaMap').setView([22.5937, 78.9629], 5);
+  map = L.map('cgMap').setView([21.2787, 81.8661], 7);
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 14,
-    minZoom: 4,
-    attribution: '© OpenStreetMap | सफर साथी भारत'
+    maxZoom: 10,
+    minZoom: 6,
+    attribution: '© OpenStreetMap contributors | सफर साथी'
   }).addTo(map);
 
   mapMarkersLayer = L.layerGroup().addTo(map);
-  updateMapMarkers();
+  filterMapMarkers('all');
 }
 
-function updateMapMarkers() {
+function filterMapMarkers(category) {
   if (!mapMarkersLayer) return;
   mapMarkersLayer.clearLayers();
-  document.getElementById("mapInfoBox").classList.add("hidden");
-
-  const selectedState = mapStateSelect.value;
-  const selectedDistrict = document.getElementById("mapDistrictSelect").value;
-  const bounds = [];
-
-  Object.keys(indiaStatesData).forEach(stateName => {
-    if (selectedState !== "all" && stateName !== selectedState) return;
-
-    indiaStatesData[stateName].districts.forEach(district => {
-      if (selectedDistrict !== "all" && district.name !== selectedDistrict) return;
-
-      district.places.forEach(place => {
-        if (place.lat && place.lng) {
-          const marker = L.marker([place.lat, place.lng]);
-          marker.bindTooltip(`${place.name} (${district.name})`, { direction: 'top' });
-          marker.on('click', () => {
-            showMapPlaceDetails(place, district.name, stateName);
-          });
-          mapMarkersLayer.addLayer(marker);
-          bounds.push([place.lat, place.lng]);
-        }
-      });
-    });
-  });
-  if (bounds.length === 1) {
-    map.flyTo(bounds[0], 9);
-  } else if (bounds.length > 1 && selectedState !== "all") {
-    map.fitBounds(bounds, { padding: [40, 40] });
+  if (currentRouteLine) {
+    map.removeLayer(currentRouteLine);
+    currentRouteLine = null;
   }
-}
+  document.getElementById('mapInfoBox').classList.add('hidden');
 
-function showMapPlaceDetails(place, districtName, stateName) {
-  const infoBox = document.getElementById("mapInfoBox");
-  document.getElementById("mapPlaceTitle").textContent = `📍 ${place.name} — (${districtName} जिला, ${stateName})`;
-  document.getElementById("mapPlaceDesc").textContent = "यह स्थान अपनी प्राकृतिक सुंदरता और शांत वातावरण के लिए जाना जाता है।";
-  document.getElementById("mapNearbyCity").textContent = place.city;
-  document.getElementById("mapTransportDetails").textContent = place.transport;
+  document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+  if (typeof event !== 'undefined' && event && event.target) {
+    event.target.classList.add('active');
+  }
+  const hubLat = 21.2787;
+  const hubLng = 81.8661;
 
-  infoBox.classList.remove("hidden");
-  map.flyTo([place.lat, place.lng], 10);
-  infoBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
+  currentRouteLine = L.polyline([[hubLat, hubLng], [loc.lat, loc.lng]], {
+    color: '#b73225',
+    weight: 4,
+    dashArray: '8, 8'
+  }).addTo(map);
 
-function go(sectionId) {
-  document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  map.flyTo([loc.lat, loc.lng], 9);
 }
 
 /* FIREBASE CONFIG & COMMENT SECTION LOGIC */
@@ -1629,69 +798,79 @@ const firebaseConfig = {
   appId: "अपना_APP_ID"
 };
 
-try {
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
   firebase.auth().signInAnonymously()
-  .then(() => {
-    const sendBtn = document.getElementById("sendComment");
-    sendBtn.onclick = async () => {
-      const nameInput = document.getElementById("commentName");
-      const textInput = document.getElementById("commentText");
-      const name = nameInput.value.trim();
-      const message = textInput.value.trim();
+.then(() => {
+  const sendBtn = document.getElementById("sendComment");
+  sendBtn.onclick = async () => {
+    const nameInput = document.getElementById("commentName");
+    const textInput = document.getElementById("commentText");
+    
+    const name = nameInput.value.trim();
+    const message = textInput.value.trim();
 
-      if (!name || !message) {
-        alert("कृपया नाम और कमेंट दोनों लिखें।");
-        return;
-      }
+    if (!name || !message) {
+      alert("कृपया नाम और कमेंट दोनों लिखें।");
+      return;
+  }
+    if (name.length > 40 || message.length > 500) {
+      alert("कमेंट की सीमा से अधिक टेक्स्ट है।");
+      return;
+    }
 
-      try {
-        sendBtn.disabled = true;
-        sendBtn.textContent = "पोस्ट हो रहा है...";
-        await db.ref("comments").push({
-          name: name,
-          message: message,
-          time: firebase.database.ServerValue.TIMESTAMP
-        });
-        nameInput.value = "";
-        textInput.value = "";
-        alert("आपका कमेंट पोस्ट हो गया!");
-      } catch (error) {
-        alert("कमेंट पोस्ट नहीं हुआ। कृपया दोबारा कोशिश करें।");
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = "कमेंट पोस्ट करें";
-      }
-    };
+    try {
+      sendBtn.disabled = true;
+      sendBtn.textContent = "पोस्ट हो रहा है...";
 
-    db.ref("comments").limitToLast(50).on("value", snapshot => {
-      const list = document.getElementById("commentsList");
-      list.innerHTML = "";
-      if (!snapshot.exists()) {
-        list.innerHTML = "<p>अभी तक कोई कमेंट नहीं है। अपना अनुभव साझा करने वाले पहले व्यक्ति बनें!</p>";
-        return;
-                                }
-      snapshot.forEach(item => {
-        const data = item.val();
-        const card = document.createElement("div");
-        card.className = "comment-item";
-        const author = document.createElement("strong");
-        author.textContent = data.name || "Visitor";
-        const message = document.createElement("p");
-        message.textContent = data.message || "";
-        card.append(author, message);
-        list.prepend(card);
+      await db.ref("comments").push({
+        name: name,
+        message: message,
+        time: firebase.database.ServerValue.TIMESTAMP
       });
+
+      nameInput.value = "";
+      textInput.value = "";
+      alert("आपका कमेंट पोस्ट हो गया!");
+
+    } catch (error) {
+      alert("कमेंट पोस्ट नहीं हुआ। कृपया दोबारा कोशिश करें।");
+      console.error(error);
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "कमेंट पोस्ट करें";
+    }
+  };
+
+  db.ref("comments").limitToLast(50).on("value", snapshot => {
+    const list = document.getElementById("commentsList");
+    list.innerHTML = "";
+
+    if (!snapshot.exists()) {
+      list.innerHTML = "<p>अभी तक कोई कमेंट नहीं है। अपना अनुभव साझा करने वाले पहले व्यक्ति बनें!</p>";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "comment-item";
+
+      const author = document.createElement("strong");
+      author.textContent = data.name || "Visitor";
+
+      const message = document.createElement("p");
+      message.textContent = data.message || "";
+
+      card.append(author, message);
+      list.prepend(card);
     });
-  })
-  .catch(() => {
-    document.getElementById("commentsList").textContent = "कमेंट सेक्शन के लिए Firebase कॉन्फ़िगरेशन जोड़ें।";
   });
-} catch (e) {
-  document.getElementById("commentsList").textContent = "कमेंट सेक्शन के लिए Firebase कॉन्फ़िगरेशन जोड़ें।";
-}
+
+})
+  .catch(error => {
+  console.error("Firebase Error:", error);
+  document.getElementById("commentsList").textContent = "कमेंट लोड नहीं हो सके।";
+});
 </script>
 </body>
 </html>
